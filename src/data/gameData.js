@@ -328,9 +328,9 @@ export const MC_WORLDS = [
 ];
 
 export const MC_CHEERS = [
-  "Happy 13th Birthday, Virat! Grab your pickaxe and let's craft!",
-  "Play Mine & Craft Arena in the Play tab and bonk Creepers!",
-  "Earn Emeralds & Coins to unlock Diamond and Netherite armor!",
+  "Happy 13th Birthday, Virat! Ready for Minecraft Runner Dash?",
+  "Double-jump over TNT and use Diamond Dash to smash Creepers!",
+  "Collect Diamonds & Emeralds to unlock Netherite armor!",
   "You can switch back to Super Bear mode anytime from the top!",
   "Your Big Bro hid a 5-candle Birthday Cake in the Gift Vault!"
 ];

@@ -70,7 +70,7 @@ export function SplashGate({ theme, onSelectTheme, onStart }) {
           >
             <span className="opt-emoji" aria-hidden="true">⛏️</span>
             <strong>Minecraft</strong>
-            <small>Mine Ores &amp; Bonk Creepers</small>
+            <small>Runner Dash &amp; Diamonds</small>
           </button>
         </div>
 

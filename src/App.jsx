@@ -267,8 +267,9 @@ export default function App() {
                 theme={theme}
                 bearHat={bearHat}
                 bearSkin={bearSkin}
+                mcHat={mcHat}
+                mcSkin={mcSkin}
                 onAwardCoins={awardCoins}
-                onBurst={triggerBurst}
                 onCelebrate={triggerFireworks}
                 showToast={showToast}
               />

@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { CoinDashGame } from "./CoinDashGame";
-import { MinecraftArenaGame } from "./MinecraftArenaGame";
+import { MinecraftRunnerGame } from "./MinecraftRunnerGame";
 import { soundFx } from "../utils/soundFx";
 
 export function PlayTab({
   theme,
   bearHat,
   bearSkin,
+  mcHat,
+  mcSkin,
   onAwardCoins,
-  onBurst,
   onCelebrate,
   showToast
 }) {
@@ -23,7 +24,7 @@ export function PlayTab({
       <div className="view-intro compact">
         <span className="section-tag">🎮 2 PLAYABLE GAMES</span>
         <h2>Virat's Birthday Arcade</h2>
-        <p>Switch between <strong>Super Bear Coin Dash</strong> and <strong>Minecraft Mine &amp; Craft</strong> anytime!</p>
+        <p>Switch between <strong>Super Bear Coin Dash</strong> and <strong>Minecraft Runner Dash</strong> anytime!</p>
       </div>
 
       {/* 2-Game Selector */}
@@ -46,7 +47,7 @@ export function PlayTab({
             setSelectedGame("minecraft");
           }}
         >
-          ⛏️ Minecraft Arena
+          ⛏️ Minecraft Runner
         </button>
       </div>
 
@@ -59,9 +60,10 @@ export function PlayTab({
           showToast={showToast}
         />
       ) : (
-        <MinecraftArenaGame
+        <MinecraftRunnerGame
+          equippedHat={mcHat}
+          equippedSkin={mcSkin}
           onAwardCoins={onAwardCoins}
-          onBurst={onBurst}
           onCelebrate={onCelebrate}
           showToast={showToast}
         />
