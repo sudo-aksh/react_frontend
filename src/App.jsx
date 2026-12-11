@@ -163,7 +163,7 @@ export default function App() {
           <header className="game-hud">
             <div className="hud-badge">
               <span aria-hidden="true">🐻</span>
-              <span>VIRAT</span>
+              <span>VIRAT • LVL 13</span>
             </div>
 
             <div className="hud-stats">

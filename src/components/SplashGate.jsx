@@ -14,14 +14,14 @@ export function SplashGate({ onStart }) {
       <div className="splash-card anime-panel">
         <div className="anime-speedlines" aria-hidden="true" />
         <div className="quest-pill">
-          <Sparkles size={15} /> EPISODE 01 • 誕生日 ANIME SPECIAL
+          <Sparkles size={15} /> LVL 13 SPECIAL • DOB: 11/12/13
         </div>
         <h1 className="splash-title">
           SUPER BEAR<br />
           <span className="highlight-name">BIRTHDAY QUEST!!</span>
         </h1>
         <p className="splash-sub">
-          Starring <strong>VIRAT</strong> • Directed by <strong>Your Big Bro</strong>
+          Starring <strong>VIRAT (Level 13 Unlocked!)</strong> • By <strong>Your Big Bro</strong>
         </p>
 
         <div className="splash-stage">

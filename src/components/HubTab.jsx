@@ -3,6 +3,7 @@ import { Compass, Gamepad2, Gift, ShoppingBag, Sparkles } from "lucide-react";
 import { BAAREN_CHEERS } from "../data/gameData";
 import { soundFx } from "../utils/soundFx";
 import { BaarenCharacter, ShickaSprite } from "./BaarenCharacter";
+import { TimeStatsCard } from "./TimeStatsCard";
 
 export function HubTab({
   coins,
@@ -141,6 +142,9 @@ export function HubTab({
           </button>
         </div>
       </section>
+
+      {/* Live DOB 11/12/2013 Time Chronicle */}
+      <TimeStatsCard />
 
       {/* Interactive Honey Pot Piñata */}
       <section className="pinata-card">

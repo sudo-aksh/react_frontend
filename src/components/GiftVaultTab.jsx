@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Music, Sparkles } from "lucide-react";
 import { soundFx } from "../utils/soundFx";
+import { TimeStatsCard } from "./TimeStatsCard";
 
 export function GiftVaultTab({ rescuedCount, chestOpened, onOpenChest, onFireworks, showToast }) {
   const [candlesLit, setCandlesLit] = useState([true, true, true, true, true]);
@@ -79,19 +80,21 @@ export function GiftVaultTab({ rescuedCount, chestOpened, onOpenChest, onFirewor
 
             {/* Big Bro's Letter */}
             <div className="birthday-letter">
-              <div className="letter-badge">🏆 ACHIEVEMENT UNLOCKED: BEST LITTLE BRO!</div>
+              <div className="letter-badge">🏆 LVL 13 UNLOCKED • 11/12/13 → 11/12/26</div>
               <h3>Dear Virat,</h3>
               <p>
-                Happy Birthday, little bro! Just like <strong>Baaren</strong> braving Turtletown, Snow Valley, Beemothep Desert, and the Giant House, you bring nonstop energy, curiosity, and smiles everywhere you go.
+                Happy <strong>13th Birthday</strong>, little bro!! Welcome to your official <strong>Teenager Anime Arc</strong>! Since <strong>11/12/2013</strong>, you've brought nonstop energy, curiosity, and joy into our lives for thousands of awesome days and hours.
               </p>
               <p>
-                No matter how big the challenges get, remember I've always got your back—just like Shicka flying right beside you. Keep dreaming huge, playing hard, and having the most epic year ahead!
+                Just like <strong>Baaren</strong> braving Turtletown, Snow Valley, Beemothep Desert, and the Giant House—no matter how big the challenges get, remember I've always got your back like Shicka flying right beside you. Keep dreaming huge and leveling up!
               </p>
               <p className="letter-sign">
                 With tons of love &amp; high-fives,
                 <br />
                 <strong>— Your Big Bro 🐻💛</strong>
               </p>
+
+              <TimeStatsCard compact />
 
               <div className="letter-actions">
                 <button
