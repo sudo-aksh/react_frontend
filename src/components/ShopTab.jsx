@@ -29,7 +29,7 @@ export function ShopTab({
       <div className="shop-preview-card">
         <div className="shop-preview-bear">
           {isBen10 ? (
-            <Ben10Character hatId={equippedHat} skinId={equippedSkin} size={110} emote="idle" />
+            <Ben10Character hatId={equippedHat} skinId={equippedSkin} size={126} emote="idle" />
           ) : isMc ? (
             <MinecraftCharacter hatId={equippedHat} skinId={equippedSkin} size={110} emote="idle" />
           ) : (

@@ -521,29 +521,131 @@ export function Ben10AlienGame({
           ctx.arc(p.x + p.w / 2, p.y + p.h / 2, 34, 0, Math.PI * 2);
           ctx.stroke();
         }
-        // Body
-        ctx.fillStyle = skin.jacket;
-        ctx.fillRect(p.x + 4, p.y + 20, p.w - 8, 22);
-        // Stripe
-        ctx.fillStyle = skin.stripe;
-        ctx.fillRect(p.x + 10, p.y + 20, 6, 22);
-        // Head
-        ctx.fillStyle = skin.skin;
-        ctx.fillRect(p.x + 6, p.y + 2, p.w - 12, 18);
-        // Hair/crest
-        ctx.fillStyle = skin.hair;
-        ctx.fillRect(p.x + 6, p.y, p.w - 12, 7);
-        // Eye
-        ctx.fillStyle = skin.eye;
-        ctx.fillRect(p.x + 21, p.y + 8, 6, 5);
-        // Legs
-        ctx.fillStyle = skin.pants;
         const legSwing = p.onGround ? Math.sin(g.tick * 0.35) * 4 : 0;
-        ctx.fillRect(p.x + 7, p.y + 42, 9, 12 + legSwing);
-        ctx.fillRect(p.x + 20, p.y + 42, 9, 12 - legSwing);
-        // Omnitrix glow on wrist
+
+        if (skin.id === "xlr8") {
+          // Tail
+          ctx.fillStyle = "#0284c7";
+          ctx.beginPath();
+          ctx.moveTo(p.x + 6, p.y + 38);
+          ctx.lineTo(p.x - 14, p.y + 30);
+          ctx.lineTo(p.x + 6, p.y + 42);
+          ctx.fill();
+          // Torso & cone helmet
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(p.x + 5, p.y + 18, p.w - 10, 24);
+          ctx.fillStyle = "#0284c7";
+          ctx.fillRect(p.x + 12, p.y + 18, 12, 24);
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.moveTo(p.x + 4, p.y + 18);
+          ctx.lineTo(p.x + 18, p.y - 4);
+          ctx.lineTo(p.x + 32, p.y + 18);
+          ctx.closePath();
+          ctx.fill();
+          // Visor
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(p.x + 18, p.y + 7, 13, 6);
+          // Wheel feet
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(p.x + 11, p.y + 50, 5, 0, Math.PI * 2);
+          ctx.arc(p.x + 25, p.y + 50, 5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (skin.id === "heatblast") {
+          // Flame crown
+          ctx.fillStyle = "#f97316";
+          ctx.beginPath();
+          ctx.moveTo(p.x + 7, p.y + 5);
+          ctx.lineTo(p.x + 14, p.y - 10);
+          ctx.lineTo(p.x + 20, p.y - 2);
+          ctx.lineTo(p.x + 26, p.y - 11);
+          ctx.lineTo(p.x + 30, p.y + 5);
+          ctx.fill();
+          // Obsidian rock & lava torso
+          ctx.fillStyle = "#3b180e";
+          ctx.fillRect(p.x + 4, p.y + 18, p.w - 8, 24);
+          ctx.fillStyle = "#f97316";
+          ctx.fillRect(p.x + 15, p.y + 20, 6, 20);
+          ctx.fillStyle = "#3b180e";
+          ctx.fillRect(p.x + 7, p.y + 3, p.w - 14, 16);
+          ctx.fillStyle = "#fef08a";
+          ctx.fillRect(p.x + 20, p.y + 8, 7, 5);
+          // Legs
+          ctx.fillStyle = "#ea580c";
+          ctx.fillRect(p.x + 7, p.y + 42, 9, 12 + legSwing);
+          ctx.fillRect(p.x + 20, p.y + 42, 9, 12 - legSwing);
+        } else if (skin.id === "diamondhead") {
+          // Back crystal spike
+          ctx.fillStyle = "#67e8f9";
+          ctx.beginPath();
+          ctx.moveTo(p.x + 6, p.y + 22);
+          ctx.lineTo(p.x - 6, p.y + 6);
+          ctx.lineTo(p.x + 14, p.y + 18);
+          ctx.fill();
+          // Black/white torso
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(p.x + 4, p.y + 18, 14, 24);
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(p.x + 18, p.y + 18, 14, 24);
+          // Crystal head
+          ctx.fillStyle = "#22d3ee";
+          ctx.beginPath();
+          ctx.moveTo(p.x + 8, p.y + 18);
+          ctx.lineTo(p.x + 8, p.y + 4);
+          ctx.lineTo(p.x + 18, p.y - 6);
+          ctx.lineTo(p.x + 28, p.y + 4);
+          ctx.lineTo(p.x + 28, p.y + 18);
+          ctx.fill();
+          ctx.fillStyle = "#fef08a";
+          ctx.fillRect(p.x + 20, p.y + 8, 6, 4);
+          // Crystal blade arm
+          ctx.fillStyle = "#a5f3fc";
+          ctx.fillRect(p.x + 26, p.y + 24, 15, 6);
+          // Legs
+          ctx.fillStyle = "#0891b2";
+          ctx.fillRect(p.x + 7, p.y + 42, 9, 12 + legSwing);
+          ctx.fillRect(p.x + 20, p.y + 42, 9, 12 - legSwing);
+        } else if (skin.id === "fourarms") {
+          // 4 Crimson Arms
+          ctx.fillStyle = "#dc2626";
+          ctx.fillRect(p.x - 4, p.y + 16, 8, 14);
+          ctx.fillRect(p.x + p.w - 4, p.y + 16, 8, 14);
+          ctx.fillRect(p.x - 2, p.y + 28, 7, 12);
+          ctx.fillRect(p.x + p.w - 5, p.y + 28, 7, 12);
+          // Broad tank torso
+          ctx.fillStyle = "#18181b";
+          ctx.fillRect(p.x + 3, p.y + 18, p.w - 6, 24);
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(p.x + 13, p.y + 18, 10, 24);
+          ctx.fillStyle = "#b91c1c";
+          ctx.fillRect(p.x + 6, p.y + 2, p.w - 12, 16);
+          ctx.fillStyle = "#fef08a";
+          ctx.fillRect(p.x + 21, p.y + 6, 5, 3);
+          ctx.fillRect(p.x + 21, p.y + 11, 6, 4);
+          // Legs
+          ctx.fillStyle = "#b91c1c";
+          ctx.fillRect(p.x + 7, p.y + 42, 9, 12 + legSwing);
+          ctx.fillRect(p.x + 20, p.y + 42, 9, 12 - legSwing);
+        } else {
+          // Human Ben #10
+          ctx.fillStyle = skin.jacket;
+          ctx.fillRect(p.x + 4, p.y + 20, p.w - 8, 22);
+          ctx.fillStyle = skin.stripe;
+          ctx.fillRect(p.x + 10, p.y + 20, 6, 22);
+          ctx.fillStyle = skin.skin;
+          ctx.fillRect(p.x + 6, p.y + 2, p.w - 12, 18);
+          ctx.fillStyle = skin.hair;
+          ctx.fillRect(p.x + 6, p.y, p.w - 12, 7);
+          ctx.fillStyle = skin.eye;
+          ctx.fillRect(p.x + 21, p.y + 8, 6, 5);
+          ctx.fillStyle = skin.pants;
+          ctx.fillRect(p.x + 7, p.y + 42, 9, 12 + legSwing);
+          ctx.fillRect(p.x + 20, p.y + 42, 9, 12 - legSwing);
+        }
+        // Omnitrix glow
         ctx.fillStyle = "#39ff14";
-        ctx.fillRect(p.x + 27, p.y + 27, 7, 7);
+        ctx.fillRect(p.x + 15, p.y + 26, 6, 6);
         ctx.restore();
       }
 

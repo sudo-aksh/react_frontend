@@ -313,10 +313,10 @@ export function Ben10TransformGame({
 
       {/* Live Transformation Stage */}
       <div className={`morph-stage ${flashGreen ? "omni-flash" : ""}`}>
-        <div className="morph-hero-col">
-          <Ben10Character hatId={equippedHat} skinId={activeForm} size={136} emote={emote} />
+        <div className="morph-hero-col" data-form={activeForm}>
+          <Ben10Character hatId={equippedHat} skinId={activeForm} size={162} emote={emote} />
           <span className="morph-form-badge">
-            {activeAlienObj ? `${activeAlienObj.emoji} ${activeAlienObj.name}` : "🟢 Ben #10 (Human)"}
+            {activeAlienObj ? `${activeAlienObj.emoji} ${activeAlienObj.name} • ${activeAlienObj.power}` : "🟢 Ben #10 (Human)"}
           </span>
         </div>
 
