@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { HATS, SKINS } from "../data/gameData";
+import { BEAR_HATS, BEAR_SKINS, MC_HATS, MC_SKINS } from "../data/gameData";
 import { BaarenCharacter } from "./BaarenCharacter";
+import { MinecraftCharacter } from "./MinecraftCharacter";
 
 export function ShopTab({
+  theme,
   coins,
   unlockedHats,
   equippedHat,
@@ -11,27 +13,35 @@ export function ShopTab({
   onSelectHat,
   onSelectSkin
 }) {
+  const isMc = theme === "minecraft";
+  const hats = isMc ? MC_HATS : BEAR_HATS;
+  const skins = isMc ? MC_SKINS : BEAR_SKINS;
+
   const [subTab, setSubTab] = useState("hats");
-  const currentHat = HATS.find((h) => h.id === equippedHat) || HATS[0];
-  const currentSkin = SKINS.find((s) => s.id === equippedSkin) || SKINS[0];
+  const currentHat = hats.find((h) => h.id === equippedHat) || hats[0];
+  const currentSkin = skins.find((s) => s.id === equippedSkin) || skins[0];
 
   return (
     <div className="tab-view shop-view">
-      {/* Live Sticky Bear Preview for Mobile */}
+      {/* Live Sticky Preview */}
       <div className="shop-preview-card">
         <div className="shop-preview-bear">
-          <BaarenCharacter hatId={equippedHat} skinId={equippedSkin} size={112} emote="idle" />
+          {isMc ? (
+            <MinecraftCharacter hatId={equippedHat} skinId={equippedSkin} size={110} emote="idle" />
+          ) : (
+            <BaarenCharacter hatId={equippedHat} skinId={equippedSkin} size={112} emote="idle" />
+          )}
         </div>
         <div className="shop-preview-info">
-          <span className="section-tag">⚡ HERO COSTUME SHOP</span>
-          <h3>Virat's Hero Baaren</h3>
+          <span className="section-tag">{isMc ? "⛏️ ARMORY SHOP" : "🎩 LIVE WARDROBE"}</span>
+          <h3>{isMc ? "Virat's Crafter" : "Virat's Baaren"}</h3>
           <p>
-            <strong>Hat:</strong> {currentHat.emoji} {currentHat.name}
+            <strong>{isMc ? "Helmet:" : "Hat:"}</strong> {currentHat.emoji} {currentHat.name}
           </p>
           <p>
-            <strong>Form:</strong> {currentSkin.emoji} {currentSkin.name}
+            <strong>{isMc ? "Armor:" : "Style:"}</strong> {currentSkin.emoji} {currentSkin.name}
           </p>
-          <div className="preview-coins">🪙 {coins} Coins</div>
+          <div className="preview-coins">🪙 {coins} Coins available</div>
         </div>
       </div>
 
@@ -42,20 +52,20 @@ export function ShopTab({
           className={`switch-btn ${subTab === "hats" ? "active" : ""}`}
           onClick={() => setSubTab("hats")}
         >
-          👑 Hats ({unlockedHats.size}/{HATS.length})
+          👑 {isMc ? "Helmets" : "Hats"} ({unlockedHats.size}/{hats.length})
         </button>
         <button
           type="button"
           className={`switch-btn ${subTab === "skins" ? "active" : ""}`}
           onClick={() => setSubTab("skins")}
         >
-          🧣 Styles ({unlockedSkins.size}/{SKINS.length})
+          {isMc ? "🛡️ Armors" : "🧣 Styles"} ({unlockedSkins.size}/{skins.length})
         </button>
       </div>
 
       {subTab === "hats" ? (
         <div className="cosmetic-grid">
-          {HATS.map((hat) => {
+          {hats.map((hat) => {
             const unlocked = unlockedHats.has(hat.id);
             const equipped = equippedHat === hat.id;
             return (
@@ -76,7 +86,7 @@ export function ShopTab({
         </div>
       ) : (
         <div className="cosmetic-grid">
-          {SKINS.map((skin) => {
+          {skins.map((skin) => {
             const unlocked = unlockedSkins.has(skin.id);
             const equipped = equippedSkin === skin.id;
             return (

@@ -4,7 +4,7 @@ import { ConfettiCanvas } from "./components/ConfettiCanvas";
 import { SplashGate } from "./components/SplashGate";
 import { HubTab } from "./components/HubTab";
 import { WorldsTab } from "./components/WorldsTab";
-import { CoinDashGame } from "./components/CoinDashGame";
+import { PlayTab } from "./components/PlayTab";
 import { ShopTab } from "./components/ShopTab";
 import { GiftVaultTab } from "./components/GiftVaultTab";
 import { soundFx } from "./utils/soundFx";
@@ -21,20 +21,37 @@ export default function App() {
   const confettiRef = useRef(null);
   const toastTimerRef = useRef(null);
 
+  const [theme, setTheme] = useState("bear"); // "bear" | "minecraft"
   const [started, setStarted] = useState(false);
   const [activeTab, setActiveTab] = useState("hub");
   const [sfxOn, setSfxOn] = useState(true);
-  const [coins, setCoins] = useState(30);
+  const [coins, setCoins] = useState(35);
   const [coinPop, setCoinPop] = useState(false);
-  const [rescuedWorlds, setRescuedWorlds] = useState(() => new Set());
-  const [worldHits, setWorldHits] = useState({});
+
+  // Per-theme world & cosmetic progress
+  const [bearRescued, setBearRescued] = useState(() => new Set());
+  const [bearHits, setBearHits] = useState({});
+  const [mcRescued, setMcRescued] = useState(() => new Set());
+  const [mcHits, setMcHits] = useState({});
+
   const [pinataBroken, setPinataBroken] = useState(false);
-  const [unlockedHats, setUnlockedHats] = useState(() => new Set(["party"]));
-  const [equippedHat, setEquippedHat] = useState("party");
-  const [unlockedSkins, setUnlockedSkins] = useState(() => new Set(["classic"]));
-  const [equippedSkin, setEquippedSkin] = useState("classic");
+
+  const [unlockedBearHats, setUnlockedBearHats] = useState(() => new Set(["party"]));
+  const [bearHat, setBearHat] = useState("party");
+  const [unlockedBearSkins, setUnlockedBearSkins] = useState(() => new Set(["classic"]));
+  const [bearSkin, setBearSkin] = useState("classic");
+
+  const [unlockedMcHats, setUnlockedMcHats] = useState(() => new Set(["none", "diamond"]));
+  const [mcHat, setMcHat] = useState("diamond");
+  const [unlockedMcSkins, setUnlockedMcSkins] = useState(() => new Set(["steve"]));
+  const [mcSkin, setMcSkin] = useState("steve");
+
   const [chestOpened, setChestOpened] = useState(false);
   const [toast, setToast] = useState("");
+
+  const isMc = theme === "minecraft";
+  const rescuedWorlds = isMc ? mcRescued : bearRescued;
+  const worldHits = isMc ? mcHits : bearHits;
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -60,9 +77,15 @@ export default function App() {
     soundFx.unlock();
     soundFx.fanfare();
     setStarted(true);
-    setTimeout(() => {
-      confettiRef.current?.fireworks();
-    }, 100);
+    setTimeout(() => confettiRef.current?.fireworks(), 100);
+  };
+
+  const handleSwitchTheme = () => {
+    const next = isMc ? "bear" : "minecraft";
+    setTheme(next);
+    if (next === "minecraft") soundFx.blockBreak();
+    else soundFx.coin();
+    showToast(next === "minecraft" ? "⛏️ Switched to Minecraft Mode!" : "🐻 Switched to Super Bear Mode!");
   };
 
   const handleToggleSfx = () => {
@@ -79,39 +102,46 @@ export default function App() {
   };
 
   const handleHitWorld = (world) => {
+    const setHits = isMc ? setMcHits : setBearHits;
+    const setRescued = isMc ? setMcRescued : setBearRescued;
+
     if (rescuedWorlds.has(world.id)) return;
     const prevHits = worldHits[world.id] || 0;
     const nextHits = prevHits + 1;
 
-    setWorldHits((prev) => ({ ...prev, [world.id]: nextHits }));
+    setHits((prev) => ({ ...prev, [world.id]: nextHits }));
 
     if (nextHits >= world.tapsNeeded) {
       const nextSet = new Set(rescuedWorlds);
       nextSet.add(world.id);
-      setRescuedWorlds(nextSet);
+      setRescued(nextSet);
       awardCoins(world.reward);
 
       if (nextSet.size === 5) {
         soundFx.fanfare();
         triggerFireworks();
-        showToast("🏆 ALL 5 WORLDS SAVED! Open the Gift tab!");
+        showToast("🏆 ALL 5 CLEARED! Open Big Bro's Gift Vault!");
       } else {
-        showToast(`🐻 Rescued ${world.bearName}! +${world.reward} Coins!`);
+        showToast(`${world.bearEmoji} Cleared ${world.shortName}! +${world.reward} Coins!`);
       }
     }
   };
 
   const handleSelectHat = (hat, e) => {
-    if (unlockedHats.has(hat.id)) {
+    const unlocked = isMc ? unlockedMcHats : unlockedBearHats;
+    const setUnlocked = isMc ? setUnlockedMcHats : setUnlockedBearHats;
+    const setEquipped = isMc ? setMcHat : setBearHat;
+
+    if (unlocked.has(hat.id)) {
       soundFx.coin();
-      setEquippedHat(hat.id);
-      showToast(`🎩 Equipped ${hat.name}!`);
+      setEquipped(hat.id);
+      showToast(`${hat.emoji} Equipped ${hat.name}!`);
       return;
     }
     if (coins >= hat.price) {
       setCoins((c) => c - hat.price);
-      setUnlockedHats((prev) => new Set(prev).add(hat.id));
-      setEquippedHat(hat.id);
+      setUnlocked((prev) => new Set(prev).add(hat.id));
+      setEquipped(hat.id);
       soundFx.rescue();
       const rect = e.currentTarget.getBoundingClientRect();
       triggerBurst(rect.left + rect.width / 2, rect.top, 35);
@@ -123,16 +153,20 @@ export default function App() {
   };
 
   const handleSelectSkin = (skin, e) => {
-    if (unlockedSkins.has(skin.id)) {
+    const unlocked = isMc ? unlockedMcSkins : unlockedBearSkins;
+    const setUnlocked = isMc ? setUnlockedMcSkins : setUnlockedBearSkins;
+    const setEquipped = isMc ? setMcSkin : setBearSkin;
+
+    if (unlocked.has(skin.id)) {
       soundFx.coin();
-      setEquippedSkin(skin.id);
-      showToast(`🧣 Equipped ${skin.name}!`);
+      setEquipped(skin.id);
+      showToast(`${skin.emoji} Equipped ${skin.name}!`);
       return;
     }
     if (coins >= skin.price) {
       setCoins((c) => c - skin.price);
-      setUnlockedSkins((prev) => new Set(prev).add(skin.id));
-      setEquippedSkin(skin.id);
+      setUnlocked((prev) => new Set(prev).add(skin.id));
+      setEquipped(skin.id);
       soundFx.rescue();
       const rect = e.currentTarget.getBoundingClientRect();
       triggerBurst(rect.left + rect.width / 2, rect.top, 35);
@@ -152,27 +186,37 @@ export default function App() {
   };
 
   return (
-    <div className="app-shell">
-      <ConfettiCanvas ref={confettiRef} />
+    <div className={`app-shell theme-${theme}`}>
+      <ConfettiCanvas ref={confettiRef} theme={theme} />
 
       {!started ? (
-        <SplashGate onStart={handleStart} />
+        <SplashGate theme={theme} onSelectTheme={setTheme} onStart={handleStart} />
       ) : (
         <>
           {/* Sticky Top Mobile Game HUD */}
           <header className="game-hud">
-            <div className="hud-badge">
-              <span aria-hidden="true">🐻</span>
-              <span>VIRAT • LVL 13</span>
+            <div className="hud-left">
+              <div className="hud-badge">
+                <span aria-hidden="true">{isMc ? "⛏️" : "🐻"}</span>
+                <span>VIRAT • LVL 13</span>
+              </div>
+              <button
+                type="button"
+                className="hud-theme-btn"
+                onClick={handleSwitchTheme}
+                title="Switch Theme (Super Bear / Minecraft)"
+              >
+                {isMc ? "🐻 Bear" : "⛏️ MC"}
+              </button>
             </div>
 
             <div className="hud-stats">
-              <div className={`hud-stat ${coinPop ? "pop" : ""}`} title="Golden Coins">
+              <div className={`hud-stat ${coinPop ? "pop" : ""}`} title="Coins">
                 <span className="coin-dot" aria-hidden="true" />
                 <span>{coins}</span>
               </div>
-              <div className="hud-stat" title="Worlds Rescued">
-                <span aria-hidden="true">🍯</span>
+              <div className="hud-stat" title="Worlds Cleared">
+                <span aria-hidden="true">{isMc ? "💎" : "🍯"}</span>
                 <span>{rescuedWorlds.size}/5</span>
               </div>
               <button
@@ -190,10 +234,11 @@ export default function App() {
           <main className="main-stage">
             {activeTab === "hub" && (
               <HubTab
+                theme={theme}
                 coins={coins}
                 rescuedCount={rescuedWorlds.size}
-                equippedHat={equippedHat}
-                equippedSkin={equippedSkin}
+                equippedHat={isMc ? mcHat : bearHat}
+                equippedSkin={isMc ? mcSkin : bearSkin}
                 pinataBroken={pinataBroken}
                 onBreakPinata={(reward) => {
                   setPinataBroken(true);
@@ -208,6 +253,7 @@ export default function App() {
 
             {activeTab === "worlds" && (
               <WorldsTab
+                theme={theme}
                 rescuedWorlds={rescuedWorlds}
                 worldHits={worldHits}
                 onHitWorld={handleHitWorld}
@@ -217,10 +263,12 @@ export default function App() {
             )}
 
             {activeTab === "play" && (
-              <CoinDashGame
-                equippedHat={equippedHat}
-                equippedSkin={equippedSkin}
+              <PlayTab
+                theme={theme}
+                bearHat={bearHat}
+                bearSkin={bearSkin}
                 onAwardCoins={awardCoins}
+                onBurst={triggerBurst}
                 onCelebrate={triggerFireworks}
                 showToast={showToast}
               />
@@ -228,11 +276,12 @@ export default function App() {
 
             {activeTab === "shop" && (
               <ShopTab
+                theme={theme}
                 coins={coins}
-                unlockedHats={unlockedHats}
-                equippedHat={equippedHat}
-                unlockedSkins={unlockedSkins}
-                equippedSkin={equippedSkin}
+                unlockedHats={isMc ? unlockedMcHats : unlockedBearHats}
+                equippedHat={isMc ? mcHat : bearHat}
+                unlockedSkins={isMc ? unlockedMcSkins : unlockedBearSkins}
+                equippedSkin={isMc ? mcSkin : bearSkin}
                 onSelectHat={handleSelectHat}
                 onSelectSkin={handleSelectSkin}
               />
@@ -240,6 +289,7 @@ export default function App() {
 
             {activeTab === "gift" && (
               <GiftVaultTab
+                theme={theme}
                 rescuedCount={rescuedWorlds.size}
                 chestOpened={chestOpened}
                 onOpenChest={handleOpenChest}

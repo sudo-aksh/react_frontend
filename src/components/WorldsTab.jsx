@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { WORLDS } from "../data/gameData";
+import { BEAR_WORLDS, MC_WORLDS } from "../data/gameData";
 import { soundFx } from "../utils/soundFx";
 
-export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpenGift }) {
+export function WorldsTab({ theme, rescuedWorlds, worldHits, onHitWorld, onBurst, onOpenGift }) {
+  const isMc = theme === "minecraft";
+  const worlds = isMc ? MC_WORLDS : BEAR_WORLDS;
+
   const [filter, setFilter] = useState("all");
   const [shakingId, setShakingId] = useState(null);
 
-  const visibleWorlds = filter === "all" ? WORLDS : WORLDS.filter((w) => w.id === filter);
+  const visibleWorlds = filter === "all" ? worlds : worlds.filter((w) => w.id === filter);
 
   const handleTapWorld = (world, e) => {
     if (rescuedWorlds.has(world.id)) return;
@@ -21,7 +24,8 @@ export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpe
       soundFx.rescue();
       onBurst(rect.left + rect.width / 2, rect.top, 55);
     } else {
-      soundFx.stomp();
+      if (isMc) soundFx.mineTap();
+      else soundFx.stomp();
       onBurst(rect.left + rect.width / 2, rect.top, 16);
     }
     onHitWorld(world);
@@ -30,9 +34,15 @@ export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpe
   return (
     <div className="tab-view worlds-view">
       <div className="view-intro">
-        <span className="section-tag">⚔️ 5 ANIME STORY ARCS</span>
-        <h2>Break Seals &amp; Rescue Bears!!</h2>
-        <p>Tap each world's Purple-Honey seal to power up and unlock Virat's birthday wishes!</p>
+        <span className="section-tag">
+          {isMc ? "⛏️ 5 MINECRAFT BIOMES" : "🌍 ALL 5 ICONIC WORLDS"}
+        </span>
+        <h2>{isMc ? "Mine Seals & Free the End" : "Rescue Bears & Unlock Wishes"}</h2>
+        <p>
+          {isMc
+            ? "Tap each biome's blocks to unlock birthday wishes from your Minecraft buddies!"
+            : "Tap each world's obstacle to break the Purple Honey seal and rescue Virat's bear friends!"}
+        </p>
       </div>
 
       {/* Horizontal Swipe Filter Chips */}
@@ -47,7 +57,7 @@ export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpe
         >
           All ({rescuedWorlds.size}/5)
         </button>
-        {WORLDS.map((w) => (
+        {worlds.map((w) => (
           <button
             key={w.id}
             type="button"
@@ -81,17 +91,16 @@ export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpe
                   {world.emoji}
                 </span>
                 <div className="world-title-col">
-                  <span className="arc-badge">{world.arcTag}</span>
+                  <span className="arc-badge">{world.tag}</span>
                   <h3>{world.name}</h3>
                   <span className="world-status">
-                    {isRescued ? `✅ ${world.bearName} Saved! (+${world.reward}🪙)` : `🔒 ${remaining} left`}
+                    {isRescued ? `✅ ${world.bearName} Cleared! (+${world.reward}🪙)` : `🔒 ${remaining} left`}
                   </span>
                 </div>
               </div>
 
               <p className="world-desc">{world.description}</p>
 
-              {/* Progress Pips / Boss Bar */}
               <div className="world-progress-row" aria-label={`Progress ${hits} of ${world.tapsNeeded}`}>
                 <div className="world-bar-track">
                   <div className="world-bar-fill" style={{ width: `${progressPct}%` }} />
@@ -128,8 +137,8 @@ export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpe
 
       {rescuedWorlds.size === 5 && (
         <div className="all-clear-banner">
-          <h3>🏆 ALL 5 WORLDS SAVED!</h3>
-          <p>You purified the entire kingdom, Virat! Big Bro's Grand Birthday Gift is waiting!</p>
+          <h3>🏆 ALL 5 {isMc ? "BIOMES" : "WORLDS"} CLEARED!</h3>
+          <p>Level 13 Hero Virat saved the day! Big Bro's Birthday Vault is waiting!</p>
           <button type="button" className="btn-3d btn-gold" onClick={onOpenGift}>
             🎁 Open Big Bro's Birthday Vault!
           </button>

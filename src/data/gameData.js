@@ -1,94 +1,77 @@
-export const HATS = [
-  { id: "party", name: "Festival Cone", emoji: "🥳", price: 0, color: "#ff477e" },
-  { id: "crown", name: "Shonen Crown", emoji: "👑", price: 30, color: "#ffd166" },
-  { id: "explorer", name: "Hero Cap", emoji: "🧢", price: 40, color: "#3b82f6" },
-  { id: "wizard", name: "Arcane Hat", emoji: "🧙", price: 60, color: "#9333ea" },
-  { id: "viking", name: "Mecha Helm", emoji: "🛡️", price: 70, color: "#cbd5e1" },
-  { id: "halo", name: "Spirit Halo", emoji: "😇", price: 90, color: "#fde047" }
+// ===========================
+// SUPER BEAR ADVENTURE DATA
+// ===========================
+export const BEAR_HATS = [
+  { id: "party", name: "Party Hat", emoji: "🥳", price: 0, color: "#ff595e" },
+  { id: "crown", name: "Birthday Crown", emoji: "👑", price: 30, color: "#ffca3a" },
+  { id: "explorer", name: "Explorer Cap", emoji: "🧢", price: 40, color: "#3a86ff" },
+  { id: "wizard", name: "Wizard Hat", emoji: "🧙", price: 60, color: "#9d4edd" },
+  { id: "viking", name: "Viking Helm", emoji: "🛡️", price: 70, color: "#adb5bd" },
+  { id: "halo", name: "Shicka Halo", emoji: "😇", price: 90, color: "#ffd94a" }
 ];
 
-export const SKINS = [
+export const BEAR_SKINS = [
   {
     id: "classic",
-    name: "Hero Baaren",
+    name: "Classic Baaren",
     emoji: "🐻",
     price: 0,
-    fur: "#a1622b",
-    furShade: "#754116",
-    furDark: "#1c1018",
-    belly: "#fde2b8",
-    scarf: "#ef233c",
-    scarfShade: "#b91c1c",
-    scarfBorder: "#1c1018",
-    eyeColor: "#f59e0b",
-    aura: "rgba(255, 214, 10, 0.28)"
+    fur: "#8b5a2b",
+    furDark: "#4e2f12",
+    belly: "#e6b98a",
+    scarf: "#e63946",
+    scarfBorder: "#7d1520"
   },
   {
     id: "honey",
-    name: "Super Honey Aura",
-    emoji: "⚡",
+    name: "Golden Honey",
+    emoji: "🍯",
     price: 40,
-    fur: "#f59e0b",
-    furShade: "#d97706",
-    furDark: "#1c1018",
-    belly: "#fef08a",
-    scarf: "#fb7185",
-    scarfShade: "#e11d48",
-    scarfBorder: "#1c1018",
-    eyeColor: "#22d3ee",
-    aura: "rgba(250, 204, 21, 0.55)"
+    fur: "#e0911b",
+    furDark: "#7c4d00",
+    belly: "#ffe8a3",
+    scarf: "#ff595e",
+    scarfBorder: "#7d1520"
   },
   {
     id: "frost",
-    name: "Yuki Ice Spirit",
-    emoji: "❄️",
+    name: "Snow Valley Bear",
+    emoji: "🐻‍❄️",
     price: 55,
-    fur: "#e0f2fe",
-    furShade: "#bae6fd",
-    furDark: "#0f172a",
+    fur: "#e8f4fc",
+    furDark: "#4b7b9e",
     belly: "#ffffff",
-    scarf: "#06b6d4",
-    scarfShade: "#0e7490",
-    scarfBorder: "#0f172a",
-    eyeColor: "#38bdf8",
-    aura: "rgba(56, 189, 248, 0.4)"
+    scarf: "#00b4d8",
+    scarfBorder: "#03045e"
   },
   {
     id: "royal",
-    name: "Phantom Star",
-    emoji: "🔮",
+    name: "Royal Bear",
+    emoji: "🟣",
     price: 75,
-    fur: "#7e22ce",
-    furShade: "#581c87",
-    furDark: "#140824",
+    fur: "#6c464f",
+    furDark: "#2b1620",
     belly: "#f3e8ff",
-    scarf: "#f43f5e",
-    scarfShade: "#be123c",
-    scarfBorder: "#140824",
-    eyeColor: "#fde047",
-    aura: "rgba(192, 132, 252, 0.5)"
+    scarf: "#9d4edd",
+    scarfBorder: "#3c096c"
   },
   {
-    id: "ninja",
-    name: "Shinobi Shadow",
-    emoji: "🥷",
-    price: 95,
-    fur: "#334155",
-    furShade: "#1e293b",
-    furDark: "#090d16",
-    belly: "#e2e8f0",
-    scarf: "#facc15",
-    scarfShade: "#ca8a04",
-    scarfBorder: "#090d16",
-    eyeColor: "#fb7185",
-    aura: "rgba(244, 63, 94, 0.42)"
+    id: "forest",
+    name: "Turtle Ranger",
+    emoji: "🐢",
+    price: 90,
+    fur: "#52b788",
+    furDark: "#1b4332",
+    belly: "#d8f3dc",
+    scarf: "#ffca3a",
+    scarfBorder: "#7c4d00"
   }
 ];
 
-export const WORLDS = [
+export const BEAR_WORLDS = [
   {
     id: "turtletown",
-    arcTag: "ARC 01 • LAGOON",
+    tag: "WORLD 01 • LAGOON",
     name: "Turtletown & Crystalline Lagoon",
     shortName: "Turtletown",
     emoji: "🐢",
@@ -96,17 +79,16 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🫧",
-    actionVerb: "Burst Lagoon Seal!",
-    lockedText: "3 Lagoon Bubbles sealing cage",
+    actionVerb: "Pop Lagoon Bubble",
     description:
-      "Dive into the Crystalline Lagoon and burst all 3 Purple-Honey bubbles to break Barnaby Bear's seal!",
+      "Dive into the Crystalline Lagoon and pop all 3 purple-honey bubbles to unlock Barnaby Bear's golden cage!",
     bearName: "Barnaby Bear",
     bearEmoji: "🐻",
-    wish: "Happy Birthday, Virat!! May your year be packed with epic anime-level wins, sunny adventures, and legendary treasures!"
+    wish: "Happy 13th Birthday, Virat! May this year bring awesome adventures, sunny days, and hidden treasures around every corner!"
   },
   {
     id: "snow",
-    arcTag: "ARC 02 • FROST PEAK",
+    tag: "WORLD 02 • ICE PEAKS",
     name: "Snow Valley",
     shortName: "Snow Valley",
     emoji: "❄️",
@@ -114,17 +96,16 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🧊",
-    actionVerb: "Shatter Ice Crystal!",
-    lockedText: "Frozen under 3 Ice Blocks",
+    actionVerb: "Smash Ice Block",
     description:
-      "Dash up the frozen shrine and shatter the 3 enchanted ice crystals trapping Frosty Bear!",
+      "Race down icy peaks and smash the 3 enchanted ice blocks freezing Frosty Bear's cabin!",
     bearName: "Frosty Bear",
     bearEmoji: "🐻‍❄️",
-    wish: "Stay unstoppable, stay sharp, and keep unlocking new power levels every single day, Virat!!"
+    wish: "Stay cool, stay fearless, and keep crushing every level in life, Virat! Welcome to Level 13!"
   },
   {
     id: "desert",
-    arcTag: "ARC 03 • GOLDEN DUNES",
+    tag: "WORLD 03 • PYRAMIDS",
     name: "Beemothep Desert",
     shortName: "Desert",
     emoji: "🏜️",
@@ -132,17 +113,16 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🪲",
-    actionVerb: "Unlock Scarab Gate!",
-    lockedText: "3 Ancient Scarab Seals",
+    actionVerb: "Activate Scarab Seal",
     description:
-      "Cross the sunlit desert ruins and activate all 3 ancient scarab seals to open the golden chamber!",
+      "Explore the golden dunes and activate all 3 glowing pyramid scarabs to open the treasure vault!",
     bearName: "Pyramid Bear",
     bearEmoji: "🐪",
-    wish: "Wishing you shining moments, unstoppable laughter, and main-character energy all year, Virat!"
+    wish: "Wishing you golden memories, big laughs, and victory in everything you chase this year, Virat!"
   },
   {
     id: "giant",
-    arcTag: "ARC 04 • COLOSSUS",
+    tag: "WORLD 04 • TOY LAND",
     name: "Giant House",
     shortName: "Giant House",
     emoji: "🧸",
@@ -150,42 +130,224 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🪜",
-    actionVerb: "Leap Mega Block!",
-    lockedText: "3 Giant Toy Blocks high",
+    actionVerb: "Climb Toy Block",
     description:
-      "Parkour across colossal anime-scale furniture and leap 3 mega blocks to save Toy Bear!",
+      "Leap across colossal kitchen tables and climb 3 giant toy blocks to reach Toy Bear on the top shelf!",
     bearName: "Toy Bear",
     bearEmoji: "🧱",
-    wish: "Dream HUGE, never quit on a boss fight, and have the coolest birthday ever, Champ!"
+    wish: "Dream GIANT, play bold, and never stop exploring—Happy 13th Birthday, Champ!"
   },
   {
     id: "hive",
-    arcTag: "FINAL BOSS ARC",
+    tag: "FINAL BOSS • THE HIVE",
     name: "The Hive — Boss Peak",
     shortName: "The Hive",
     emoji: "🟣",
     theme: "hive",
     reward: 100,
     tapsNeeded: 5,
-    targetEmoji: "⚡",
-    actionVerb: "ULTIMATE STOMP!",
-    lockedText: "Boss HP: 5 / 5",
+    targetEmoji: "👾",
+    actionVerb: "Stomp Purple Honey Boss!",
     description:
-      "CLIMAX BATTLE!! Unleash 5 Ultimate Stomps on the giant Purple Honey Demon Blob to free King Bear!",
+      "Final showdown! Stomp the giant Purple Honey Blob 5 times to purify the kingdom and rescue King Bear!",
     bearName: "King Bear",
     bearEmoji: "👑",
-    wish: "ALL HAIL HERO VIRAT!! Every Arc cleared! Head to the Gift Vault for Big Bro's Legendary Finale!"
+    wish: "ALL HAIL VIRAT! You conquered every world in Super Bear Birthday Adventure! Open Big Bro's Vault!"
   }
 ];
 
-export const BAAREN_CHEERS = [
-  "Otanjobi Omedeto, Virat!! Let's power up today!!",
-  "Your Big Bro unlocked a whole Anime Birthday Arc just for you!",
-  "Unleash METEOR STOMP in Coin Dash to crush Purple Honey!",
-  "Grab Super Honey Aura or Shinobi Shadow in the Hero Shop!",
-  "5 glowing candles are waiting for your birthday wish in the Vault!"
+export const BEAR_CHEERS = [
+  "Happy 13th Birthday, Virat! Let's save Bear Village!",
+  "Your Big Bro built this whole birthday adventure for you!",
+  "Try Ground Pound (STOMP) in Coin Dash to smash Purple Honey!",
+  "You can also switch to Minecraft Mode anytime from the top HUD!",
+  "Shicka says there are birthday candles waiting in the Gift tab!"
 ];
 
+// ===========================
+// MINECRAFT EDITION DATA
+// ===========================
+export const MC_HATS = [
+  { id: "none", name: "Steve Hair", emoji: "🧑", price: 0, color: "#4a3222" },
+  { id: "leather", name: "Birthday Cap", emoji: "🥳", price: 25, color: "#ef4444" },
+  { id: "iron", name: "Iron Helmet", emoji: "🪨", price: 40, color: "#cbd5e1" },
+  { id: "gold", name: "Golden Crown", emoji: "👑", price: 55, color: "#facc15" },
+  { id: "diamond", name: "Diamond Helm", emoji: "💎", price: 75, color: "#22d3ee" },
+  { id: "netherite", name: "Netherite Helm", emoji: "🛡️", price: 95, color: "#3f3f46" }
+];
+
+export const MC_SKINS = [
+  {
+    id: "steve",
+    name: "Classic Crafter",
+    emoji: "⛏️",
+    price: 0,
+    skin: "#e0b589",
+    hair: "#4a3222",
+    shirt: "#0ea5e9",
+    shirtShade: "#0284c7",
+    pants: "#312e81",
+    eye: "#2563eb"
+  },
+  {
+    id: "creeper",
+    name: "Creeper Hoodie",
+    emoji: "💚",
+    price: 40,
+    skin: "#e0b589",
+    hair: "#166534",
+    shirt: "#22c55e",
+    shirtShade: "#15803d",
+    pants: "#1e293b",
+    eye: "#16a34a"
+  },
+  {
+    id: "diamond_armor",
+    name: "Diamond Armor",
+    emoji: "💎",
+    price: 60,
+    skin: "#e0b589",
+    hair: "#0891b2",
+    shirt: "#22d3ee",
+    shirtShade: "#06b6d4",
+    pants: "#0e7490",
+    eye: "#0284c7"
+  },
+  {
+    id: "netherite",
+    name: "Netherite Knight",
+    emoji: "⚔️",
+    price: 80,
+    skin: "#e0b589",
+    hair: "#27272a",
+    shirt: "#52525b",
+    shirtShade: "#3f3f46",
+    pants: "#27272a",
+    eye: "#a855f7"
+  },
+  {
+    id: "enderman",
+    name: "Ender Suit",
+    emoji: "🟣",
+    price: 95,
+    skin: "#18181b",
+    hair: "#09090b",
+    shirt: "#27272a",
+    shirtShade: "#18181b",
+    pants: "#09090b",
+    eye: "#d946ef"
+  }
+];
+
+export const MC_WORLDS = [
+  {
+    id: "turtletown",
+    tag: "BIOME 01 • OVERWORLD",
+    name: "Overworld Oak Village",
+    shortName: "Village",
+    emoji: "🏡",
+    theme: "mc-overworld",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "🪨",
+    actionVerb: "Mine Cobble Seal",
+    description:
+      "Spawn into the sunny Overworld! Mine 3 cobblestone blocks guarding the Village Birthday Chest!",
+    bearName: "Villager Guide",
+    bearEmoji: "🧑‍🌾",
+    wish: "Hrmm! Happy 13th Birthday, Virat! May your inventory always be stacked with Diamonds and Emeralds!"
+  },
+  {
+    id: "snow",
+    tag: "BIOME 02 • LUSH CAVES",
+    name: "Crystal Dripstone Caves",
+    shortName: "Lush Caves",
+    emoji: "💎",
+    theme: "mc-caves",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "⛏️",
+    actionVerb: "Mine Glow Crystal",
+    description:
+      "Dig deep into the glowing amethyst caves and mine 3 crystal blocks to rescue the Axolotl buddy!",
+    bearName: "Axolotl Buddy",
+    bearEmoji: "🦎",
+    wish: "Stay bright, curious, and fearless at Level 13, Virat! Best birthday wishes!"
+  },
+  {
+    id: "desert",
+    tag: "BIOME 03 • THE NETHER",
+    name: "Nether Fortress",
+    shortName: "Nether",
+    emoji: "🔥",
+    theme: "mc-nether",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "🧊",
+    actionVerb: "Cool Blaze Fire",
+    description:
+      "Step through the Obsidian Portal and extinguish 3 Blaze fires to claim the Nether Star!",
+    bearName: "Strider Friend",
+    bearEmoji: "🌋",
+    wish: "Nothing can stop you—not even lava! Keep blazing your own trail at 13, Virat!"
+  },
+  {
+    id: "giant",
+    tag: "BIOME 04 • ANCIENT CITY",
+    name: "Deep Dark Ancient City",
+    shortName: "Deep Dark",
+    emoji: "🕯️",
+    theme: "mc-deep",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "🔦",
+    actionVerb: "Light Soul Lantern",
+    description:
+      "Sneak past the Sculk sensors and light 3 Soul Lanterns to unlock the Ancient City Birthday Vault!",
+    bearName: "Allay Spirit",
+    bearEmoji: "🦋",
+    wish: "Shine bright in every dark cave and build awesome things all year long, Virat!"
+  },
+  {
+    id: "hive",
+    tag: "FINAL BOSS • THE END",
+    name: "The End — Ender Dragon!",
+    shortName: "The End",
+    emoji: "🐉",
+    theme: "mc-end",
+    reward: 100,
+    tapsNeeded: 5,
+    targetEmoji: "🟣",
+    actionVerb: "Smash End Crystal!",
+    description:
+      "Final Boss! Smash all 5 End Crystals to defeat the Ender Dragon and claim the Birthday Egg Trophy!",
+    bearName: "Dragon Slayer",
+    bearEmoji: "👑",
+    wish: "FREE THE END!! Level 13 Hero Virat conquered Minecraft & Bear Village! Open Big Bro's Chest!"
+  }
+];
+
+export const MC_CHEERS = [
+  "Happy 13th Birthday, Virat! Grab your pickaxe and let's craft!",
+  "Play Mine & Craft Arena in the Play tab and bonk Creepers!",
+  "Earn Emeralds & Coins to unlock Diamond and Netherite armor!",
+  "You can switch back to Super Bear mode anytime from the top!",
+  "Your Big Bro hid a 5-candle Birthday Cake in the Gift Vault!"
+];
+
+export const MC_ORES = [
+  { id: "stone", name: "Cobblestone", hp: 3, xp: 5, coins: 4, color: "#78716c", accent: "#a8a29e", speck: "#57534e" },
+  { id: "coal", name: "Coal Ore", hp: 4, xp: 8, coins: 6, color: "#64748b", accent: "#94a3b8", speck: "#1e293b" },
+  { id: "iron", name: "Iron Ore", hp: 5, xp: 12, coins: 9, color: "#6b7280", accent: "#9ca3af", speck: "#fed7aa" },
+  { id: "gold", name: "Gold Ore", hp: 6, xp: 18, coins: 12, color: "#6b7280", accent: "#9ca3af", speck: "#facc15" },
+  { id: "diamond", name: "Diamond Ore", hp: 8, xp: 28, coins: 18, color: "#52525b", accent: "#71717a", speck: "#22d3ee" },
+  { id: "emerald", name: "Emerald Ore", hp: 9, xp: 35, coins: 22, color: "#52525b", accent: "#71717a", speck: "#4ade80" },
+  { id: "cake", name: "Birthday Cake Block", hp: 10, xp: 60, coins: 40, color: "#fff1f2", accent: "#ff4d6d", speck: "#facc15" }
+];
+
+// ===========================
+// MINI-GAME LEVELS (COIN DASH)
+// ===========================
 export const MINI_GAME_LEVELS = [
   {
     id: "turtletown",

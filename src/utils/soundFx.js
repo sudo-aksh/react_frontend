@@ -1,4 +1,4 @@
-// Zero-dependency Web Audio API sound effects & birthday melody
+// Zero-dependency Web Audio API sound effects & birthday melody (SBA + Minecraft SFX)
 class SoundEngine {
   constructor() {
     this.ctx = null;
@@ -115,6 +115,39 @@ class SoundEngine {
   hurt() {
     this.playTone(260, 0.1, "sawtooth", 0.11, 0);
     this.playTone(160, 0.18, "sawtooth", 0.11, 0.09);
+  }
+
+  // Minecraft-style SFX
+  mineTap() {
+    this.playTone(190, 0.05, "square", 0.1, 0);
+    this.playTone(130, 0.05, "triangle", 0.1, 0.025);
+  }
+
+  blockBreak() {
+    this.playTone(170, 0.07, "square", 0.12, 0);
+    this.playTone(110, 0.09, "sawtooth", 0.11, 0.04);
+    this.playTone(720, 0.08, "sine", 0.08, 0.07);
+  }
+
+  xpOrb() {
+    this.playTone(1046.5, 0.07, "sine", 0.1, 0);
+    this.playTone(1396.9, 0.11, "sine", 0.1, 0.055);
+  }
+
+  creeperHiss() {
+    this.playTone(440, 0.09, "sawtooth", 0.07, 0);
+    this.playTone(580, 0.12, "sawtooth", 0.07, 0.06);
+  }
+
+  explode() {
+    this.playTone(110, 0.16, "sawtooth", 0.16, 0);
+    this.playTone(70, 0.24, "square", 0.15, 0.06);
+  }
+
+  craftSuccess() {
+    this.playTone(523.25, 0.08, "square", 0.09, 0);
+    this.playTone(659.25, 0.08, "square", 0.09, 0.07);
+    this.playTone(1046.5, 0.18, "square", 0.1, 0.14);
   }
 
   candleBlow() {
