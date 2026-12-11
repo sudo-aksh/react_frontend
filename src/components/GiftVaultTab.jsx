@@ -6,6 +6,7 @@ import { TimeStatsCard } from "./TimeStatsCard";
 
 export function GiftVaultTab({ theme, rescuedCount, chestOpened, onOpenChest, onBurst, onFireworks, showToast }) {
   const isMc = theme === "minecraft";
+  const isBen10 = theme === "ben10";
   const [candlesLit, setCandlesLit] = useState([true, true, true, true, true]);
   const allBlown = candlesLit.every((c) => !c);
 
@@ -32,7 +33,7 @@ export function GiftVaultTab({ theme, rescuedCount, chestOpened, onOpenChest, on
     <div className="tab-view gift-view">
       <div className="chest-card">
         <div className="chest-progress-pill">
-          Quest Progress: {rescuedCount} / 5 {isMc ? "Biomes" : "Worlds"} Cleared
+          Quest Progress: {rescuedCount} / 5 {isBen10 ? "Missions" : isMc ? "Biomes" : "Worlds"} Cleared
         </div>
         <h2>🎁 Big Bro's Birthday Vault</h2>
         <p className="chest-subtitle">
@@ -86,12 +87,12 @@ export function GiftVaultTab({ theme, rescuedCount, chestOpened, onOpenChest, on
                 Happy <strong>13th Birthday</strong>, little bro! Since <strong>11/12/2013</strong>, you've filled every single day with curiosity, laughter, and adventure.
               </p>
               <p>
-                Whether you're braving <strong>Super Bear Adventure</strong> worlds like Turtletown and Snow Valley, or mining Diamonds and fighting Creepers in <strong>Minecraft</strong>—remember I've always got your back! Keep dreaming huge and leveling up!
+                Whether you're braving <strong>Super Bear Adventure</strong> worlds, mining Diamonds in <strong>Minecraft</strong>, or going Hero Time with the <strong>Ben 10 Omnitrix</strong>—remember I've always got your back! Keep dreaming huge and leveling up!
               </p>
               <p className="letter-sign">
                 With lots of love &amp; high-fives,
                 <br />
-                <strong>— Your Big Bro 🐻⛏️💛</strong>
+                <strong>— Your Big Bro 🐻⛏️⌚💛</strong>
               </p>
 
               <PhotoMemoriesCard compact onBurst={onBurst} showToast={showToast} />

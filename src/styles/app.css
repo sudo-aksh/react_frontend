@@ -239,6 +239,11 @@ body {
   margin-bottom: 10px;
 }
 
+.theme-picker.theme-picker-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
 .theme-option-btn {
   display: flex;
   flex-direction: column;
@@ -429,22 +434,40 @@ body {
   border-color: #14532d;
 }
 
-.hud-theme-btn {
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 0.78rem;
-  padding: 5px 9px;
+.hud-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
-  border: 2px solid #ffffff;
-  background: #3a86ff;
-  color: #fff;
-  cursor: pointer;
+  padding: 2px;
 }
 
-.theme-minecraft .hud-theme-btn {
-  background: #f59e0b;
-  color: #18181b;
-  border-color: #78350f;
+.hud-theme-pill {
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  padding: 3px 6px;
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: background 0.14s ease, transform 0.1s ease, opacity 0.14s ease;
+}
+
+.hud-theme-pill.active {
+  background: #ffca3a;
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.theme-minecraft .hud-theme-pill.active {
+  background: #5d8731;
+}
+
+.theme-ben10 .hud-theme-pill.active {
+  background: #22c55e;
 }
 
 .hud-stat {
@@ -1094,6 +1117,16 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.game-switcher.game-switcher-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.game-switcher.game-switcher-3 .switch-btn {
+  font-size: 0.78rem;
+  padding: 9px 4px;
 }
 
 .game-cabinet {
@@ -1877,4 +1910,149 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+/* ===========================
+   BEN 10 OMNITRIX THEME
+=========================== */
+.app-shell.theme-ben10 {
+  --ink: #0f172a;
+  --card-border: #14532d;
+  --font-display: "Chakra Petch", "Lilita One", sans-serif;
+  --font-ui: "Chakra Petch", "Fredoka", sans-serif;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(57, 255, 20, 0.18), transparent 45%),
+    linear-gradient(180deg, #d1fae5 0%, #ecfdf5 50%, #e0f2fe 100%);
+}
+
+.splash-screen.splash-ben10 {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(57, 255, 20, 0.25), transparent 55%),
+    linear-gradient(180deg, #091526 0%, #0f292e 54%, #14532d 54%, #052e16 100%);
+}
+
+.splash-ben10 .highlight-name {
+  color: #39ff14;
+  -webkit-text-stroke: 1.5px #052e16;
+}
+
+.theme-option-btn.opt-ben10.selected {
+  background: #dcfce7;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(57, 255, 20, 0.35);
+  transform: translateY(-2px);
+}
+
+.theme-ben10 .quest-pill,
+.theme-ben10 .section-tag {
+  background: #0f172a;
+  color: #39ff14;
+  border-color: #22c55e;
+}
+
+.theme-ben10 .highlight-name {
+  color: #22c55e;
+  -webkit-text-stroke: 1.5px #052e16;
+}
+
+.theme-ben10 .btn-green { background: #16a34a; border-color: #052e16; }
+.theme-ben10 .btn-gold  { background: #39ff14; color: #0f172a; border-color: #14532d; }
+.theme-ben10 .btn-blue  { background: #0284c7; border-color: #0c4a6e; }
+
+.theme-ben10 .game-hud {
+  background: #0f172a;
+  border-bottom-color: #22c55e;
+}
+
+.theme-ben10 .hud-badge {
+  background: #22c55e;
+  color: #052e16;
+  border-color: #39ff14;
+}
+
+.theme-ben10 .bottom-dock {
+  background: #0f172a;
+  border-top-color: #22c55e;
+}
+
+.theme-ben10 .dock-btn.active {
+  background: #22c55e;
+  color: #052e16;
+  border-color: #39ff14;
+}
+
+.theme-ben10 .village-stage-card {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(57, 255, 20, 0.25), transparent 60%),
+    linear-gradient(180deg, #0f172a 0%, #134e4a 100%);
+  border-color: #16a34a;
+}
+
+.theme-ben10 .village-title {
+  color: #39ff14;
+  text-shadow: 0 3px 0 #052e16;
+}
+
+.theme-ben10 .pedestal-grass {
+  background: repeating-linear-gradient(90deg, #22c55e 0 22px, #16a34a 22px 44px);
+  border-bottom-color: #052e16;
+}
+
+.theme-ben10 .pedestal-dirt {
+  background: repeating-linear-gradient(90deg, #1e293b 0 22px, #0f172a 22px 44px);
+}
+
+.theme-ben10 .floating-coin {
+  background: radial-gradient(circle at 30% 30%, #bbf7d0, #39ff14 60%, #15803d);
+  border-color: #052e16;
+}
+
+.theme-ben10 .splash-hero-avatar img {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.35), 0 6px 0 rgba(5, 46, 22, 0.35);
+}
+
+.theme-ben10 .splash-hero-tag {
+  background: #0f172a;
+  color: #39ff14;
+}
+
+.theme-ben10 .switch-btn.active {
+  background: #22c55e;
+  color: #052e16;
+  border-color: #052e16;
+}
+
+.theme-ben10 .level-chip {
+  background: #0f172a;
+  color: #39ff14;
+}
+
+.theme-b10-bellwood { background: linear-gradient(160deg, #dcfce7 0%, #ffffff 60%); border-color: #16a34a; }
+.theme-b10-plumber  { background: linear-gradient(160deg, #e0f2fe 0%, #ffffff 60%); border-color: #0284c7; }
+.theme-b10-nullvoid { background: linear-gradient(160deg, #cffafe 0%, #ffffff 60%); border-color: #0891b2; }
+.theme-b10-galvan   { background: linear-gradient(160deg, #ecfccb 0%, #ffffff 60%); border-color: #4d7c0f; }
+.theme-b10-vilgax   { background: linear-gradient(160deg, #fee2e2 0%, #ffffff 60%); border-color: #991b1b; }
+
+.ben10-cabinet {
+  background: #0f172a;
+  border-color: #22c55e;
+}
+
+.ben10-canvas-wrap {
+  border-color: #22c55e;
+}
+
+.ctrl-omni-blast {
+  background: #22c55e;
+  color: #052e16;
+  border-color: #14532d;
+  font-size: 0.9rem;
+}
+
+.ctrl-omni-surge {
+  background: #06b6d4;
+  color: #083344;
+  border-color: #164e63;
+  font-size: 0.88rem;
 }

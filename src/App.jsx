@@ -22,7 +22,7 @@ export default function App() {
   const confettiRef = useRef(null);
   const toastTimerRef = useRef(null);
 
-  const [theme, setTheme] = useState("bear"); // "bear" | "minecraft"
+  const [theme, setTheme] = useState("bear"); // "bear" | "minecraft" | "ben10"
   const [started, setStarted] = useState(false);
   const [activeTab, setActiveTab] = useState("hub");
   const [sfxOn, setSfxOn] = useState(true);
@@ -34,6 +34,8 @@ export default function App() {
   const [bearHits, setBearHits] = useState({});
   const [mcRescued, setMcRescued] = useState(() => new Set());
   const [mcHits, setMcHits] = useState({});
+  const [ben10Rescued, setBen10Rescued] = useState(() => new Set());
+  const [ben10Hits, setBen10Hits] = useState({});
 
   const [pinataBroken, setPinataBroken] = useState(false);
 
@@ -47,12 +49,22 @@ export default function App() {
   const [unlockedMcSkins, setUnlockedMcSkins] = useState(() => new Set(["steve"]));
   const [mcSkin, setMcSkin] = useState("steve");
 
+  const [unlockedBen10Hats, setUnlockedBen10Hats] = useState(() => new Set(["proto"]));
+  const [ben10Hat, setBen10Hat] = useState("proto");
+  const [unlockedBen10Skins, setUnlockedBen10Skins] = useState(() => new Set(["ben"]));
+  const [ben10Skin, setBen10Skin] = useState("ben");
+
   const [chestOpened, setChestOpened] = useState(false);
   const [toast, setToast] = useState("");
 
   const isMc = theme === "minecraft";
-  const rescuedWorlds = isMc ? mcRescued : bearRescued;
-  const worldHits = isMc ? mcHits : bearHits;
+  const isBen10 = theme === "ben10";
+  const rescuedWorlds = isBen10 ? ben10Rescued : isMc ? mcRescued : bearRescued;
+  const worldHits = isBen10 ? ben10Hits : isMc ? mcHits : bearHits;
+  const activeHat = isBen10 ? ben10Hat : isMc ? mcHat : bearHat;
+  const activeSkin = isBen10 ? ben10Skin : isMc ? mcSkin : bearSkin;
+  const activeUnlockedHats = isBen10 ? unlockedBen10Hats : isMc ? unlockedMcHats : unlockedBearHats;
+  const activeUnlockedSkins = isBen10 ? unlockedBen10Skins : isMc ? unlockedMcSkins : unlockedBearSkins;
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -81,12 +93,19 @@ export default function App() {
     setTimeout(() => confettiRef.current?.fireworks(), 100);
   };
 
-  const handleSwitchTheme = () => {
-    const next = isMc ? "bear" : "minecraft";
+  const handleSelectTheme = (next) => {
+    if (next === theme) return;
     setTheme(next);
-    if (next === "minecraft") soundFx.blockBreak();
-    else soundFx.coin();
-    showToast(next === "minecraft" ? "⛏️ Switched to Minecraft Mode!" : "🐻 Switched to Super Bear Mode!");
+    if (next === "ben10") {
+      soundFx.omniTransform();
+      showToast("⌚ It's Hero Time! Switched to Ben 10 Mode!");
+    } else if (next === "minecraft") {
+      soundFx.blockBreak();
+      showToast("⛏️ Switched to Minecraft Mode!");
+    } else {
+      soundFx.coin();
+      showToast("🐻 Switched to Super Bear Mode!");
+    }
   };
 
   const handleToggleSfx = () => {
@@ -103,8 +122,8 @@ export default function App() {
   };
 
   const handleHitWorld = (world) => {
-    const setHits = isMc ? setMcHits : setBearHits;
-    const setRescued = isMc ? setMcRescued : setBearRescued;
+    const setHits = isBen10 ? setBen10Hits : isMc ? setMcHits : setBearHits;
+    const setRescued = isBen10 ? setBen10Rescued : isMc ? setMcRescued : setBearRescued;
 
     if (rescuedWorlds.has(world.id)) return;
     const prevHits = worldHits[world.id] || 0;
@@ -129,9 +148,9 @@ export default function App() {
   };
 
   const handleSelectHat = (hat, e) => {
-    const unlocked = isMc ? unlockedMcHats : unlockedBearHats;
-    const setUnlocked = isMc ? setUnlockedMcHats : setUnlockedBearHats;
-    const setEquipped = isMc ? setMcHat : setBearHat;
+    const unlocked = activeUnlockedHats;
+    const setUnlocked = isBen10 ? setUnlockedBen10Hats : isMc ? setUnlockedMcHats : setUnlockedBearHats;
+    const setEquipped = isBen10 ? setBen10Hat : isMc ? setMcHat : setBearHat;
 
     if (unlocked.has(hat.id)) {
       soundFx.coin();
@@ -154,9 +173,9 @@ export default function App() {
   };
 
   const handleSelectSkin = (skin, e) => {
-    const unlocked = isMc ? unlockedMcSkins : unlockedBearSkins;
-    const setUnlocked = isMc ? setUnlockedMcSkins : setUnlockedBearSkins;
-    const setEquipped = isMc ? setMcSkin : setBearSkin;
+    const unlocked = activeUnlockedSkins;
+    const setUnlocked = isBen10 ? setUnlockedBen10Skins : isMc ? setUnlockedMcSkins : setUnlockedBearSkins;
+    const setEquipped = isBen10 ? setBen10Skin : isMc ? setMcSkin : setBearSkin;
 
     if (unlocked.has(skin.id)) {
       soundFx.coin();
@@ -201,14 +220,35 @@ export default function App() {
                 <img className="hud-avatar" src={VIRAT_AVATAR} alt="Virat" />
                 <span>VIRAT • LVL 13</span>
               </div>
-              <button
-                type="button"
-                className="hud-theme-btn"
-                onClick={handleSwitchTheme}
-                title="Switch Theme (Super Bear / Minecraft)"
-              >
-                {isMc ? "🐻 Bear" : "⛏️ MC"}
-              </button>
+              <div className="hud-theme-switch" role="group" aria-label="Switch Theme">
+                <button
+                  type="button"
+                  className={`hud-theme-pill ${theme === "bear" ? "active" : ""}`}
+                  onClick={() => handleSelectTheme("bear")}
+                  title="Super Bear Mode"
+                  aria-label="Super Bear Mode"
+                >
+                  🐻
+                </button>
+                <button
+                  type="button"
+                  className={`hud-theme-pill ${isMc ? "active" : ""}`}
+                  onClick={() => handleSelectTheme("minecraft")}
+                  title="Minecraft Mode"
+                  aria-label="Minecraft Mode"
+                >
+                  ⛏️
+                </button>
+                <button
+                  type="button"
+                  className={`hud-theme-pill ${isBen10 ? "active" : ""}`}
+                  onClick={() => handleSelectTheme("ben10")}
+                  title="Ben 10 Mode"
+                  aria-label="Ben 10 Mode"
+                >
+                  ⌚
+                </button>
+              </div>
             </div>
 
             <div className="hud-stats">
@@ -217,7 +257,7 @@ export default function App() {
                 <span>{coins}</span>
               </div>
               <div className="hud-stat" title="Worlds Cleared">
-                <span aria-hidden="true">{isMc ? "💎" : "🍯"}</span>
+                <span aria-hidden="true">{isBen10 ? "⌚" : isMc ? "💎" : "🍯"}</span>
                 <span>{rescuedWorlds.size}/5</span>
               </div>
               <button
@@ -238,8 +278,8 @@ export default function App() {
                 theme={theme}
                 coins={coins}
                 rescuedCount={rescuedWorlds.size}
-                equippedHat={isMc ? mcHat : bearHat}
-                equippedSkin={isMc ? mcSkin : bearSkin}
+                equippedHat={activeHat}
+                equippedSkin={activeSkin}
                 pinataBroken={pinataBroken}
                 onBreakPinata={(reward) => {
                   setPinataBroken(true);
@@ -270,6 +310,8 @@ export default function App() {
                 bearSkin={bearSkin}
                 mcHat={mcHat}
                 mcSkin={mcSkin}
+                ben10Hat={ben10Hat}
+                ben10Skin={ben10Skin}
                 onAwardCoins={awardCoins}
                 onCelebrate={triggerFireworks}
                 showToast={showToast}
@@ -280,10 +322,10 @@ export default function App() {
               <ShopTab
                 theme={theme}
                 coins={coins}
-                unlockedHats={isMc ? unlockedMcHats : unlockedBearHats}
-                equippedHat={isMc ? mcHat : bearHat}
-                unlockedSkins={isMc ? unlockedMcSkins : unlockedBearSkins}
-                equippedSkin={isMc ? mcSkin : bearSkin}
+                unlockedHats={activeUnlockedHats}
+                equippedHat={activeHat}
+                unlockedSkins={activeUnlockedSkins}
+                equippedSkin={activeSkin}
                 onSelectHat={handleSelectHat}
                 onSelectSkin={handleSelectSkin}
               />

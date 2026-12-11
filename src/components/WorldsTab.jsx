@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { BEAR_WORLDS, MC_WORLDS } from "../data/gameData";
+import { BEAR_WORLDS, BEN10_WORLDS, MC_WORLDS } from "../data/gameData";
 import { soundFx } from "../utils/soundFx";
 
 export function WorldsTab({ theme, rescuedWorlds, worldHits, onHitWorld, onBurst, onOpenGift }) {
   const isMc = theme === "minecraft";
-  const worlds = isMc ? MC_WORLDS : BEAR_WORLDS;
+  const isBen10 = theme === "ben10";
+  const worlds = isBen10 ? BEN10_WORLDS : isMc ? MC_WORLDS : BEAR_WORLDS;
 
   const [filter, setFilter] = useState("all");
   const [shakingId, setShakingId] = useState(null);
@@ -24,7 +25,8 @@ export function WorldsTab({ theme, rescuedWorlds, worldHits, onHitWorld, onBurst
       soundFx.rescue();
       onBurst(rect.left + rect.width / 2, rect.top, 55);
     } else {
-      if (isMc) soundFx.mineTap();
+      if (isBen10) soundFx.omniBlast();
+      else if (isMc) soundFx.mineTap();
       else soundFx.stomp();
       onBurst(rect.left + rect.width / 2, rect.top, 16);
     }
@@ -35,11 +37,19 @@ export function WorldsTab({ theme, rescuedWorlds, worldHits, onHitWorld, onBurst
     <div className="tab-view worlds-view">
       <div className="view-intro">
         <span className="section-tag">
-          {isMc ? "⛏️ 5 MINECRAFT BIOMES" : "🌍 ALL 5 ICONIC WORLDS"}
+          {isBen10 ? "⌚ 5 OMNITRIX MISSIONS" : isMc ? "⛏️ 5 MINECRAFT BIOMES" : "🌍 ALL 5 ICONIC WORLDS"}
         </span>
-        <h2>{isMc ? "Mine Seals & Free the End" : "Rescue Bears & Unlock Wishes"}</h2>
+        <h2>
+          {isBen10
+            ? "Smash Drones & Unlock Aliens"
+            : isMc
+            ? "Mine Seals & Free the End"
+            : "Rescue Bears & Unlock Wishes"}
+        </h2>
         <p>
-          {isMc
+          {isBen10
+            ? "Tap each mission target to power up the Omnitrix and unlock birthday wishes from Virat's alien heroes!"
+            : isMc
             ? "Tap each biome's blocks to unlock birthday wishes from your Minecraft buddies!"
             : "Tap each world's obstacle to break the Purple Honey seal and rescue Virat's bear friends!"}
         </p>
@@ -124,7 +134,9 @@ export function WorldsTab({ theme, rescuedWorlds, worldHits, onHitWorld, onBurst
               ) : (
                 <button
                   type="button"
-                  className={`btn-3d ${world.id === "hive" ? "btn-purple" : "btn-gold"} world-action-btn`}
+                  className={`btn-3d ${
+                    world.id === "hive" || world.id === "vilgax" ? "btn-purple" : "btn-gold"
+                  } world-action-btn`}
                   onClick={(e) => handleTapWorld(world, e)}
                 >
                   {world.targetEmoji} {world.actionVerb} ({remaining} left)
@@ -137,7 +149,7 @@ export function WorldsTab({ theme, rescuedWorlds, worldHits, onHitWorld, onBurst
 
       {rescuedWorlds.size === 5 && (
         <div className="all-clear-banner">
-          <h3>🏆 ALL 5 {isMc ? "BIOMES" : "WORLDS"} CLEARED!</h3>
+          <h3>🏆 ALL 5 {isBen10 ? "MISSIONS" : isMc ? "BIOMES" : "WORLDS"} CLEARED!</h3>
           <p>Level 13 Hero Virat saved the day! Big Bro's Birthday Vault is waiting!</p>
           <button type="button" className="btn-3d btn-gold" onClick={onOpenGift}>
             🎁 Open Big Bro's Birthday Vault!

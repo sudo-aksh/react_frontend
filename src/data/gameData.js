@@ -346,6 +346,187 @@ export const MC_ORES = [
 ];
 
 // ===========================
+// BEN 10 OMNITRIX EDITION DATA
+// ===========================
+export const BEN10_HATS = [
+  { id: "proto", name: "Omnitrix Dial", emoji: "⌚", price: 0, color: "#22c55e" },
+  { id: "party", name: "Omni Bday Cap", emoji: "🥳", price: 25, color: "#ef4444" },
+  { id: "visor", name: "Plumber Visor", emoji: "🥽", price: 40, color: "#06b6d4" },
+  { id: "ultimatrix", name: "Ultimatrix Halo", emoji: "🔋", price: 60, color: "#84cc16" },
+  { id: "crown", name: "Galvan Crown", emoji: "👑", price: 75, color: "#facc15" },
+  { id: "alienx", name: "Cosmic Star Aura", emoji: "🌌", price: 95, color: "#a855f7" }
+];
+
+export const BEN10_SKINS = [
+  {
+    id: "ben",
+    name: "Hero Jacket #10",
+    emoji: "🟢",
+    price: 0,
+    jacket: "#16a34a",
+    shirt: "#0f172a",
+    stripe: "#ffffff",
+    skin: "#f1c27d",
+    hair: "#5c3317",
+    eye: "#22c55e",
+    pants: "#1e3a8a",
+    glow: "#39ff14"
+  },
+  {
+    id: "heatblast",
+    name: "Heatblast",
+    emoji: "🔥",
+    price: 40,
+    jacket: "#dc2626",
+    shirt: "#7f1d1d",
+    stripe: "#facc15",
+    skin: "#f97316",
+    hair: "#facc15",
+    eye: "#fef08a",
+    pants: "#7c2d12",
+    glow: "#fb923c"
+  },
+  {
+    id: "xlr8",
+    name: "XLR8",
+    emoji: "⚡",
+    price: 55,
+    jacket: "#0284c7",
+    shirt: "#0f172a",
+    stripe: "#38bdf8",
+    skin: "#0369a1",
+    hair: "#0f172a",
+    eye: "#22c55e",
+    pants: "#0f172a",
+    glow: "#38bdf8"
+  },
+  {
+    id: "diamondhead",
+    name: "Diamondhead",
+    emoji: "💎",
+    price: 75,
+    jacket: "#06b6d4",
+    shirt: "#1e293b",
+    stripe: "#cffafe",
+    skin: "#22d3ee",
+    hair: "#67e8f9",
+    eye: "#facc15",
+    pants: "#0f172a",
+    glow: "#22d3ee"
+  },
+  {
+    id: "fourarms",
+    name: "Four Arms",
+    emoji: "💪",
+    price: 90,
+    jacket: "#dc2626",
+    shirt: "#18181b",
+    stripe: "#facc15",
+    skin: "#b91c1c",
+    hair: "#18181b",
+    eye: "#facc15",
+    pants: "#18181b",
+    glow: "#ef4444"
+  }
+];
+
+export const BEN10_WORLDS = [
+  {
+    id: "bellwood",
+    tag: "MISSION 01 • BELLWOOD",
+    name: "Bellwood City Patrol",
+    shortName: "Bellwood",
+    emoji: "🛸",
+    theme: "b10-bellwood",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "🤖",
+    actionVerb: "Smash Vilgax Drone",
+    description:
+      "Aliens spotted near Burger Shack! Smash 3 scouting drones to unlock Heatblast's fire boost!",
+    bearName: "Heatblast",
+    bearEmoji: "🔥",
+    wish: "It's Hero Time, Virat! Happy 13th Birthday — keep burning bright and lighting up every room!"
+  },
+  {
+    id: "plumber",
+    tag: "MISSION 02 • PLUMBER HQ",
+    name: "Mt. Rushmore Plumber Base",
+    shortName: "Plumber HQ",
+    emoji: "🛡️",
+    theme: "b10-plumber",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "⚡",
+    actionVerb: "Charge Omni-Node",
+    description:
+      "Power up 3 Plumber HQ defense relays at supersonic speed to team up with XLR8!",
+    bearName: "XLR8",
+    bearEmoji: "⚡",
+    wish: "Zoom past every obstacle at Level 13, Virat! May this year be full of turbo wins!"
+  },
+  {
+    id: "nullvoid",
+    tag: "MISSION 03 • NULL VOID",
+    name: "Null Void Crystal Rift",
+    shortName: "Null Void",
+    emoji: "🌀",
+    theme: "b10-nullvoid",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "💎",
+    actionVerb: "Seal Rift Crystal",
+    description:
+      "Shatter 3 unstable Null Void crystals before they open the portal and unlock Diamondhead!",
+    bearName: "Diamondhead",
+    bearEmoji: "💎",
+    wish: "Stay strong, unbreakable, and shiny like Taydenite crystals, Virat! Happy 13th!"
+  },
+  {
+    id: "galvan",
+    tag: "MISSION 04 • GALVAN PRIME",
+    name: "Azmuth's Omnitrix Lab",
+    shortName: "Galvan Prime",
+    emoji: "🧬",
+    theme: "b10-galvan",
+    reward: 60,
+    tapsNeeded: 3,
+    targetEmoji: "⚙️",
+    actionVerb: "Calibrate Omnitrix",
+    description:
+      "Align 3 Galvan DNA cores with Grey Matter to unlock Master Control for Virat's Birthday!",
+    bearName: "Grey Matter",
+    bearEmoji: "🧠",
+    wish: "Big brains + brave heart = unstoppable Level 13 Hero Virat!"
+  },
+  {
+    id: "vilgax",
+    tag: "FINAL BOSS • CHIMERIAN",
+    name: "Vilgax's Flagship Showdown",
+    shortName: "Vilgax Ship",
+    emoji: "👾",
+    theme: "b10-vilgax",
+    reward: 100,
+    tapsNeeded: 5,
+    targetEmoji: "💥",
+    actionVerb: "Omni-Strike Vilgax!",
+    description:
+      "Final Battle! Slam the Omnitrix 5 times to blast Vilgax out of Bellwood and unlock Alien X!",
+    bearName: "Alien X",
+    bearEmoji: "🌌",
+    wish: "IT'S HERO TIME!! Level 13 Virat saved the universe! Open Big Bro's Birthday Vault!"
+  }
+];
+
+export const BEN10_CHEERS = [
+  "It's Hero Time, Virat! Happy 13th Birthday!",
+  "Slam the Omnitrix to unlock Heatblast, XLR8, Diamondhead & Four Arms!",
+  "Play Omnitrix Alien Blast in the Play tab to zap Vilgax Drones!",
+  "Switch between Super Bear, Minecraft, and Ben 10 anytime from the top!",
+  "Azmuth & Big Bro hid a Level 13 Birthday Cake in the Gift Vault!"
+];
+
+// ===========================
 // MINI-GAME LEVELS (COIN DASH)
 // ===========================
 export const MINI_GAME_LEVELS = [

@@ -150,6 +150,36 @@ class SoundEngine {
     this.playTone(1046.5, 0.18, "square", 0.1, 0.14);
   }
 
+  // Ben 10 Omnitrix SFX
+  omniDial() {
+    this.playTone(520, 0.05, "sine", 0.1, 0);
+    this.playTone(780, 0.07, "triangle", 0.1, 0.04);
+  }
+
+  omniTransform() {
+    this.playTone(330, 0.08, "sawtooth", 0.1, 0);
+    this.playTone(523.25, 0.1, "triangle", 0.12, 0.06);
+    this.playTone(880, 0.18, "sine", 0.13, 0.12);
+    this.playTone(1174.66, 0.22, "sine", 0.1, 0.2);
+  }
+
+  omniBlast() {
+    const audio = this.ensureContext();
+    if (!audio) return;
+    const now = audio.currentTime;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(920, now);
+    osc.frequency.exponentialRampToValueAtTime(220, now + 0.16);
+    gain.gain.setValueAtTime(0.11, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
   candleBlow() {
     this.playTone(520, 0.08, "sine", 0.1, 0);
     this.playTone(760, 0.12, "sine", 0.09, 0.05);

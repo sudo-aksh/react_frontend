@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 
 const BEAR_COLORS = ["#ffca3a", "#ff595e", "#8ac926", "#1982c4", "#9d4edd", "#ffffff"];
 const MC_COLORS = ["#22c55e", "#22d3ee", "#facc15", "#ef4444", "#a855f7", "#ffffff"];
+const BEN10_COLORS = ["#22c55e", "#39ff14", "#06b6d4", "#facc15", "#f8fafc", "#16a34a"];
 
 export const ConfettiCanvas = forwardRef(function ConfettiCanvas({ theme = "bear" }, ref) {
   const canvasRef = useRef(null);
@@ -62,7 +63,12 @@ export const ConfettiCanvas = forwardRef(function ConfettiCanvas({ theme = "bear
   };
 
   const burst = (x, y, count = 65) => {
-    const colors = themeRef.current === "minecraft" ? MC_COLORS : BEAR_COLORS;
+    const colors =
+      themeRef.current === "minecraft"
+        ? MC_COLORS
+        : themeRef.current === "ben10"
+        ? BEN10_COLORS
+        : BEAR_COLORS;
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 3 + Math.random() * 9.5;

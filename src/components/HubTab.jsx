@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Compass, Gamepad2, Gift, ShoppingBag, Sparkles } from "lucide-react";
-import { BEAR_CHEERS, MC_CHEERS } from "../data/gameData";
+import { BEAR_CHEERS, BEN10_CHEERS, MC_CHEERS } from "../data/gameData";
 import { soundFx } from "../utils/soundFx";
 import { BaarenCharacter, ShickaSprite } from "./BaarenCharacter";
 import { MinecraftBuddySprite, MinecraftCharacter } from "./MinecraftCharacter";
+import { Ben10Character, OmnitrixBuddySprite } from "./Ben10Character";
 import { PhotoMemoriesCard } from "./PhotoMemoriesCard";
 import { TimeStatsCard } from "./TimeStatsCard";
 
@@ -21,7 +22,8 @@ export function HubTab({
   showToast
 }) {
   const isMc = theme === "minecraft";
-  const cheers = isMc ? MC_CHEERS : BEAR_CHEERS;
+  const isBen10 = theme === "ben10";
+  const cheers = isBen10 ? BEN10_CHEERS : isMc ? MC_CHEERS : BEAR_CHEERS;
 
   const [lineIdx, setLineIdx] = useState(0);
   const [emote, setEmote] = useState("idle");
@@ -45,12 +47,19 @@ export function HubTab({
   };
 
   const handleBuddyTap = (e) => {
-    if (isMc) soundFx.xpOrb();
+    if (isBen10) soundFx.omniDial();
+    else if (isMc) soundFx.xpOrb();
     else soundFx.coin();
     const rect = e.currentTarget.getBoundingClientRect();
     onBurst(rect.left + rect.width / 2, rect.top + 40, 20);
     onAwardCoins(5);
-    showToast(isMc ? "🐝 Pixel Bee dropped +5 Emeralds!" : "✨ Shicka dropped +5 Coins!");
+    showToast(
+      isBen10
+        ? "⌚ Omnitrix Core dropped +5 Omni-Coins!"
+        : isMc
+        ? "🐝 Pixel Bee dropped +5 Emeralds!"
+        : "✨ Shicka dropped +5 Coins!"
+    );
   };
 
   const handlePinataTap = (e) => {
@@ -65,9 +74,16 @@ export function HubTab({
       soundFx.rescue();
       onBurst(rect.left + rect.width / 2, rect.top + 30, 75);
       onBreakPinata(40);
-      showToast(isMc ? "🟨 Lucky Block Cracked! +40 Coins!" : "🍯 Honey Pot Cracked! +40 Coins!");
+      showToast(
+        isBen10
+          ? "⌚ Omni-Pod Unlocked! +40 Coins!"
+          : isMc
+          ? "🟨 Lucky Block Cracked! +40 Coins!"
+          : "🍯 Honey Pot Cracked! +40 Coins!"
+      );
     } else {
-      if (isMc) soundFx.mineTap();
+      if (isBen10) soundFx.omniBlast();
+      else if (isMc) soundFx.mineTap();
       else soundFx.stomp();
       onBurst(rect.left + rect.width / 2, rect.top + 30, 14);
     }
@@ -87,10 +103,15 @@ export function HubTab({
             <Sparkles size={14} /> HAPPY 13TH BIRTHDAY, VIRAT!
           </span>
           <h2 className="village-title">
-            {isMc ? "Minecraft Birthday Spawn" : "Bear Village Birthday Hub"}
+            {isBen10
+              ? "Bellwood Omnitrix HQ"
+              : isMc
+              ? "Minecraft Birthday Spawn"
+              : "Bear Village Birthday Hub"}
           </h2>
           <p className="village-sub">
-            From <strong>Your Big Bro</strong> — explore all 5 {isMc ? "biomes" : "worlds"}, play <strong>both games</strong>, and unlock your Birthday Vault!
+            From <strong>Your Big Bro</strong> — explore all 5{" "}
+            {isBen10 ? "missions" : isMc ? "biomes" : "worlds"}, play <strong>all 3 games</strong>, and unlock your Birthday Vault!
           </p>
         </div>
 
@@ -100,11 +121,19 @@ export function HubTab({
 
         <div className="characters-wrap">
           <button type="button" className="shicka-btn" onClick={handleBuddyTap} aria-label="Tap companion for bonus coins">
-            {isMc ? <MinecraftBuddySprite size={74} /> : <ShickaSprite size={74} />}
+            {isBen10 ? (
+              <OmnitrixBuddySprite size={74} />
+            ) : isMc ? (
+              <MinecraftBuddySprite size={74} />
+            ) : (
+              <ShickaSprite size={74} />
+            )}
           </button>
 
           <button type="button" className="baaren-btn" onClick={handleHeroTap} aria-label="Tap hero to jump">
-            {isMc ? (
+            {isBen10 ? (
+              <Ben10Character hatId={equippedHat} skinId={equippedSkin} size={166} emote={emote} />
+            ) : isMc ? (
               <MinecraftCharacter hatId={equippedHat} skinId={equippedSkin} size={166} emote={emote} />
             ) : (
               <BaarenCharacter hatId={equippedHat} skinId={equippedSkin} size={172} emote={emote} />
@@ -161,13 +190,21 @@ export function HubTab({
       {/* Virat's Cropped Birthday Photo Memories */}
       <PhotoMemoriesCard onBurst={onBurst} showToast={showToast} />
 
-      {/* Interactive Honey Pot / Lucky Block */}
+      {/* Interactive Honey Pot / Lucky Block / Omni-Pod */}
       <section className="pinata-card">
         <div className="pinata-info">
-          <h3>{isMc ? "🟨 Birthday Lucky Block" : "🍯 Bonus Birthday Honey Pot"}</h3>
+          <h3>
+            {isBen10
+              ? "⌚ Bonus Omnitrix Energy Pod"
+              : isMc
+              ? "🟨 Birthday Lucky Block"
+              : "🍯 Bonus Birthday Honey Pot"}
+          </h3>
           <p>
             {pinataBroken
               ? "Smashed open! Enjoy your +40 bonus coins, Virat!"
+              : isBen10
+              ? `Slam the Omnitrix Pod to unlock Azmuth's coin stash! (${pinataHits}/5 hits)`
               : isMc
               ? `Tap to break the Golden Lucky Block! (${pinataHits}/5 hits)`
               : `Tap to crack open Baaren's golden honey stash! (${pinataHits}/5 hits)`}
@@ -181,6 +218,8 @@ export function HubTab({
         >
           {pinataBroken
             ? "✅ Cracked (+40🪙)"
+            : isBen10
+            ? `⌚ Slam Omni-Pod (${5 - pinataHits})`
             : isMc
             ? `⛏️ Mine Lucky Block (${5 - pinataHits})`
             : `🔨 Tap Honey Pot (${5 - pinataHits})`}
@@ -192,7 +231,7 @@ export function HubTab({
         <button type="button" className="quick-tile tile-green" onClick={() => onNavigate("worlds")}>
           <Compass size={26} />
           <div>
-            <strong>{isMc ? "5 Biomes" : "Worlds Quest"}</strong>
+            <strong>{isBen10 ? "5 Missions" : isMc ? "5 Biomes" : "Worlds Quest"}</strong>
             <span>{rescuedCount}/5 Cleared</span>
           </div>
         </button>
@@ -200,15 +239,15 @@ export function HubTab({
         <button type="button" className="quick-tile tile-blue" onClick={() => onNavigate("play")}>
           <Gamepad2 size={26} />
           <div>
-            <strong>2 Games</strong>
-            <span>Bear &amp; Minecraft!</span>
+            <strong>3 Games</strong>
+            <span>Bear, MC &amp; Ben 10!</span>
           </div>
         </button>
 
         <button type="button" className="quick-tile tile-orange" onClick={() => onNavigate("shop")}>
           <ShoppingBag size={26} />
           <div>
-            <strong>{isMc ? "Armor Shop" : "Wardrobe"}</strong>
+            <strong>{isBen10 ? "Omni-Lab" : isMc ? "Armor Shop" : "Wardrobe"}</strong>
             <span>🪙 {coins} Coins</span>
           </div>
         </button>
