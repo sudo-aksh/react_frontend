@@ -78,7 +78,15 @@ body {
 .theme-minecraft .hud-stat,
 .theme-minecraft .hud-theme-btn,
 .theme-minecraft .hud-sfx-btn,
-.theme-minecraft .dock-btn {
+.theme-minecraft .dock-btn,
+.theme-minecraft .memories-card,
+.theme-minecraft .memory-tile,
+.theme-minecraft .memory-frame,
+.theme-minecraft .photo-modal-card,
+.theme-minecraft .photo-modal-frame,
+.theme-minecraft .splash-hero-avatar img,
+.theme-minecraft .chronicle-avatar,
+.theme-minecraft .hud-avatar {
   border-radius: 4px;
 }
 
@@ -1585,4 +1593,288 @@ body {
   font-weight: 700;
   font-size: 0.88rem;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+}
+
+/* ===========================
+   VIRAT PHOTO MEMORIES & AVATARS
+=========================== */
+.splash-hero-avatar {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 2px auto 12px;
+}
+
+.splash-hero-avatar img {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  border: 4px solid #7c4d00;
+  box-shadow: 0 6px 0 rgba(124, 77, 0, 0.28);
+  background: #fff3b0;
+}
+
+.theme-minecraft .splash-hero-avatar img {
+  border-color: #166534;
+  box-shadow: 0 6px 0 rgba(20, 83, 45, 0.3);
+}
+
+.splash-hero-tag {
+  display: inline-block;
+  background: #2b1d14;
+  color: #ffca3a;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.theme-minecraft .splash-hero-tag {
+  background: #14532d;
+  color: #dcfce7;
+  border-radius: 4px;
+}
+
+.hud-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid #6b4300;
+  flex-shrink: 0;
+}
+
+.chronicle-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chronicle-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  border: 3px solid var(--card-border);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #fff3b0;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+}
+
+.chronicle-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.memories-card {
+  background: linear-gradient(155deg, #fffbeb 0%, #fff1f2 55%, #f0f9ff 100%);
+  border: 4px solid var(--card-border);
+  border-bottom-width: 8px;
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.memories-card.compact {
+  margin-top: 12px;
+  padding: 12px;
+  border-width: 3px;
+  border-bottom-width: 6px;
+  border-radius: 16px;
+  background: #fff9db;
+}
+
+.memories-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.memories-hint {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b4300;
+}
+
+.memories-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+  margin: 0;
+  color: var(--ink);
+}
+
+.memories-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #4f3b2c;
+}
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.memory-tile {
+  background: #ffffff;
+  border: 3px solid var(--card-border);
+  border-bottom-width: 6px;
+  border-radius: 16px;
+  padding: 6px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease;
+  color: var(--ink);
+}
+
+.memory-tile:active {
+  transform: translateY(3px);
+  border-bottom-width: 3px;
+}
+
+.memory-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 2px solid rgba(43, 29, 20, 0.25);
+  background: #fef3c7;
+}
+
+.memory-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.memory-badge {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  background: rgba(43, 29, 20, 0.86);
+  color: #ffca3a;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.62rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.theme-minecraft .memory-badge {
+  border-radius: 3px;
+  color: #4ade80;
+}
+
+.memory-caption {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.memories-card.compact .memory-caption {
+  font-size: 0.68rem;
+}
+
+.memories-card.compact .memory-badge {
+  display: none;
+}
+
+/* Photo Zoom Modal */
+.photo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(18, 11, 7, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  animation: fadeUp 0.18s ease;
+}
+
+.photo-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: #fffdf8;
+  border: 4px solid var(--card-border);
+  border-bottom-width: 9px;
+  border-radius: 24px;
+  padding: 18px 16px 16px;
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+  animation: popIn 0.2s ease;
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid var(--card-border);
+  background: #fff3b0;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.photo-modal-frame {
+  width: 100%;
+  max-height: 340px;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid var(--card-border);
+  margin: 0 auto 12px;
+  background: #fef3c7;
+}
+
+.photo-modal-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.photo-modal-meta h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 8px 0 4px;
+}
+
+.photo-modal-meta p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #4f3b2c;
+}
+
+.photo-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }

@@ -7,6 +7,7 @@ import { WorldsTab } from "./components/WorldsTab";
 import { PlayTab } from "./components/PlayTab";
 import { ShopTab } from "./components/ShopTab";
 import { GiftVaultTab } from "./components/GiftVaultTab";
+import { VIRAT_AVATAR } from "./data/viratPhotos";
 import { soundFx } from "./utils/soundFx";
 
 const TABS = [
@@ -197,7 +198,7 @@ export default function App() {
           <header className="game-hud">
             <div className="hud-left">
               <div className="hud-badge">
-                <span aria-hidden="true">{isMc ? "⛏️" : "🐻"}</span>
+                <img className="hud-avatar" src={VIRAT_AVATAR} alt="Virat" />
                 <span>VIRAT • LVL 13</span>
               </div>
               <button
@@ -294,6 +295,7 @@ export default function App() {
                 rescuedCount={rescuedWorlds.size}
                 chestOpened={chestOpened}
                 onOpenChest={handleOpenChest}
+                onBurst={triggerBurst}
                 onFireworks={triggerFireworks}
                 showToast={showToast}
               />

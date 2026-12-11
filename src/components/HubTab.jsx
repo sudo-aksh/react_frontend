@@ -4,6 +4,7 @@ import { BEAR_CHEERS, MC_CHEERS } from "../data/gameData";
 import { soundFx } from "../utils/soundFx";
 import { BaarenCharacter, ShickaSprite } from "./BaarenCharacter";
 import { MinecraftBuddySprite, MinecraftCharacter } from "./MinecraftCharacter";
+import { PhotoMemoriesCard } from "./PhotoMemoriesCard";
 import { TimeStatsCard } from "./TimeStatsCard";
 
 export function HubTab({
@@ -156,6 +157,9 @@ export function HubTab({
 
       {/* Live DOB 11/12/2013 Time Chronicle */}
       <TimeStatsCard />
+
+      {/* Virat's Cropped Birthday Photo Memories */}
+      <PhotoMemoriesCard onBurst={onBurst} showToast={showToast} />
 
       {/* Interactive Honey Pot / Lucky Block */}
       <section className="pinata-card">

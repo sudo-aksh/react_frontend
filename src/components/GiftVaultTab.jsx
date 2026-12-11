@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Music, Sparkles } from "lucide-react";
 import { soundFx } from "../utils/soundFx";
+import { PhotoMemoriesCard } from "./PhotoMemoriesCard";
 import { TimeStatsCard } from "./TimeStatsCard";
 
-export function GiftVaultTab({ theme, rescuedCount, chestOpened, onOpenChest, onFireworks, showToast }) {
+export function GiftVaultTab({ theme, rescuedCount, chestOpened, onOpenChest, onBurst, onFireworks, showToast }) {
   const isMc = theme === "minecraft";
   const [candlesLit, setCandlesLit] = useState([true, true, true, true, true]);
   const allBlown = candlesLit.every((c) => !c);
@@ -92,6 +93,8 @@ export function GiftVaultTab({ theme, rescuedCount, chestOpened, onOpenChest, on
                 <br />
                 <strong>— Your Big Bro 🐻⛏️💛</strong>
               </p>
+
+              <PhotoMemoriesCard compact onBurst={onBurst} showToast={showToast} />
 
               <TimeStatsCard compact />
 

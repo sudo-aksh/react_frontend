@@ -1,6 +1,7 @@
 import { Play, Sparkles } from "lucide-react";
 import { BaarenCharacter, ShickaSprite } from "./BaarenCharacter";
 import { MinecraftBuddySprite, MinecraftCharacter } from "./MinecraftCharacter";
+import { VIRAT_AVATAR } from "../data/viratPhotos";
 import { soundFx } from "../utils/soundFx";
 
 export function SplashGate({ theme, onSelectTheme, onStart }) {
@@ -37,6 +38,11 @@ export function SplashGate({ theme, onSelectTheme, onStart }) {
         <p className="splash-sub">
           For <strong>VIRAT (13 Today!)</strong> • From <strong>Your Big Bro</strong>
         </p>
+
+        <div className="splash-hero-avatar">
+          <img src={VIRAT_AVATAR} alt="Birthday Hero Virat" />
+          <span className="splash-hero-tag">PLAYER 1 • VIRAT</span>
+        </div>
 
         {/* Main Landing Page Theme Selector */}
         <div className="theme-picker-label">Choose Your Adventure Theme:</div>

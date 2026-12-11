@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Clock, Sparkles } from "lucide-react";
+import { VIRAT_AVATAR } from "../data/viratPhotos";
 
 const DOB = new Date(2013, 11, 11, 0, 0, 0); // 11/12/2013 (DD/MM/YYYY)
 
@@ -76,14 +77,23 @@ export function TimeStatsCard({ compact = false }) {
         </span>
       </div>
 
-      <h3 className="chronicle-heading">
-        {stats.isBirthdayToday
-          ? `🎉 HAPPY LEVEL ${stats.years} BIRTHDAY, VIRAT!!`
-          : `⏳ VIRAT'S ADVENTURE CLOCK (LVL ${stats.years})`}
-      </h3>
-      <p className="chronicle-sub">
-        Born <strong>Wednesday, 11 Dec 2013</strong> • Live time on Earth:
-      </p>
+      <div className="chronicle-hero-row">
+        {!compact && (
+          <div className="chronicle-avatar">
+            <img src={VIRAT_AVATAR} alt="Virat portrait" />
+          </div>
+        )}
+        <div>
+          <h3 className="chronicle-heading">
+            {stats.isBirthdayToday
+              ? `🎉 HAPPY LEVEL ${stats.years} BIRTHDAY, VIRAT!!`
+              : `⏳ VIRAT'S ADVENTURE CLOCK (LVL ${stats.years})`}
+          </h3>
+          <p className="chronicle-sub">
+            Born <strong>Wednesday, 11 Dec 2013</strong> • Live time on Earth:
+          </p>
+        </div>
+      </div>
 
       {/* Primary Live Ticking Counters */}
       <div className="live-time-grid">
