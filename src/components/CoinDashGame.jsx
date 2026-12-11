@@ -395,8 +395,42 @@ export function CoinDashGame({ equippedHat, equippedSkin, onAwardCoins, onCelebr
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Voxel Clouds
-      ctx.fillStyle = "rgba(255,255,255,0.78)";
+      // Anime Sun / Moon Glow
+      ctx.fillStyle = "rgba(255, 250, 210, 0.35)";
+      ctx.beginPath();
+      ctx.arc(135, 86, 48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255, 252, 230, 0.72)";
+      ctx.beginPath();
+      ctx.arc(135, 86, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Distant Anime Mountains Silhouette
+      ctx.fillStyle = "rgba(28, 16, 40, 0.14)";
+      ctx.beginPath();
+      ctx.moveTo(0, 360);
+      ctx.lineTo(130, 210);
+      ctx.lineTo(270, 320);
+      ctx.lineTo(430, 185);
+      ctx.lineTo(610, 310);
+      ctx.lineTo(750, 200);
+      ctx.lineTo(840, 300);
+      ctx.lineTo(840, 360);
+      ctx.closePath();
+      ctx.fill();
+
+      // Drifting Sakura Petals inside Game
+      ctx.fillStyle = "rgba(244, 114, 182, 0.62)";
+      for (let i = 0; i < 8; i++) {
+        const px = ((i * 127 - g.tick * 0.9) % (W + 40) + (W + 40)) % (W + 40) - 20;
+        const py = ((i * 63 + g.tick * 0.7 + Math.sin(g.tick * 0.04 + i) * 14) % 360);
+        ctx.beginPath();
+        ctx.ellipse(px, py, 5, 2.8, i + g.tick * 0.02, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Cel Clouds
+      ctx.fillStyle = "rgba(255,255,255,0.84)";
       [
         [80, 52, 74],
         [350, 38, 88],
@@ -475,18 +509,41 @@ export function CoinDashGame({ equippedHat, equippedSkin, onAwardCoins, onCelebr
       ctx.fillStyle = "#ffca3a";
       ctx.fill();
 
-      // Player Baaren (uses equipped skin + hat!)
+      // Player Baaren (Anime Hero Sprite + equipped skin & hat!)
       const pl = g.player;
       const skin = SKINS.find((s) => s.id === appearanceRef.current.skin) || SKINS[0];
       if (g.invuln === 0 || Math.floor(g.invuln / 4) % 2 === 0) {
         if (pl.pounding) {
-          ctx.strokeStyle = "#ffca3a";
+          // Anime Meteor Stomp Speed-Lines & Aura
+          ctx.strokeStyle = "#fde047";
           ctx.lineWidth = 3;
-          ctx.strokeRect(pl.x - 4, pl.y - 4, pl.w + 8, pl.h + 8);
+          ctx.strokeRect(pl.x - 5, pl.y - 5, pl.w + 10, pl.h + 10);
+          ctx.beginPath();
+          ctx.moveTo(pl.x - 6, pl.y - 26);
+          ctx.lineTo(pl.x - 6, pl.y + 8);
+          ctx.moveTo(pl.x + pl.w + 6, pl.y - 30);
+          ctx.lineTo(pl.x + pl.w + 6, pl.y + 8);
+          ctx.stroke();
         }
+
+        // Flowing Anime Scarf Tail
+        const tailDir = -pl.facing;
+        const flutter = Math.sin(g.tick * 0.35) * 4;
+        ctx.fillStyle = skin.scarf;
+        ctx.strokeStyle = skin.scarfBorder;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pl.x + pl.w / 2, pl.y + 20);
+        ctx.lineTo(pl.x + pl.w / 2 + tailDir * 24, pl.y + 16 + flutter);
+        ctx.lineTo(pl.x + pl.w / 2 + tailDir * 19, pl.y + 27 + flutter);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Ears
         ctx.fillStyle = skin.fur;
         ctx.strokeStyle = skin.furDark;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.fillRect(pl.x + 2, pl.y - 5, 8, 8);
         ctx.strokeRect(pl.x + 2, pl.y - 5, 8, 8);
         ctx.fillRect(pl.x + pl.w - 10, pl.y - 5, 8, 8);
@@ -502,10 +559,14 @@ export function CoinDashGame({ equippedHat, equippedSkin, onAwardCoins, onCelebr
         ctx.fillStyle = skin.scarf;
         ctx.fillRect(pl.x - 1, pl.y + 18, pl.w + 2, 6);
 
-        const eyeOffset = pl.facing === 1 ? 5 : -2;
-        ctx.fillStyle = "#1e120a";
-        ctx.fillRect(pl.x + 9 + eyeOffset, pl.y + 7, 4, 5);
-        ctx.fillRect(pl.x + 18 + eyeOffset, pl.y + 7, 4, 5);
+        // Sparkly Anime Eyes
+        const eyeOffset = pl.facing === 1 ? 4 : -3;
+        ctx.fillStyle = "#1c1018";
+        ctx.fillRect(pl.x + 8 + eyeOffset, pl.y + 6, 5, 7);
+        ctx.fillRect(pl.x + 18 + eyeOffset, pl.y + 6, 5, 7);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(pl.x + 9 + eyeOffset, pl.y + 7, 2.2, 2.5);
+        ctx.fillRect(pl.x + 19 + eyeOffset, pl.y + 7, 2.2, 2.5);
       }
 
       // Particles
@@ -530,21 +591,21 @@ export function CoinDashGame({ equippedHat, equippedSkin, onAwardCoins, onCelebr
 
       // Overlay
       if (g.state !== "playing") {
-        ctx.fillStyle = "rgba(25, 16, 10, 0.56)";
+        ctx.fillStyle = "rgba(22, 12, 36, 0.64)";
         ctx.fillRect(0, 0, W, H);
         ctx.textAlign = "center";
-        ctx.fillStyle = "#ffca3a";
-        ctx.font = 'bold 34px "Lilita One", "Fredoka", sans-serif';
+        ctx.fillStyle = "#fde047";
+        ctx.font = 'bold 36px "Bangers", "Fredoka", sans-serif';
         const title =
           g.state === "won"
-            ? "CAKE CLAIMED! NICE JOB VIRAT!"
+            ? "VICTORY!! CAKE CLAIMED VIRAT!!"
             : g.state === "lost"
-            ? "PURPLE HONEY GOT YOU!"
+            ? "PURPLE HONEY HIT!! RETRY!!"
             : lvl.name.toUpperCase();
         ctx.fillText(title, W / 2, H / 2 - 14);
         ctx.fillStyle = "#ffffff";
-        ctx.font = 'bold 18px "Fredoka", "Nunito", sans-serif';
-        ctx.fillText("Tap screen to play!", W / 2, H / 2 + 24);
+        ctx.font = 'bold 18px "Chakra Petch", "Fredoka", sans-serif';
+        ctx.fillText("TAP SCREEN TO START EPISODE!", W / 2, H / 2 + 24);
       }
 
       ctx.restore();

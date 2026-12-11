@@ -77,11 +77,11 @@ export function HubTab({
 
         <div className="village-header">
           <span className="quest-pill">
-            <Sparkles size={14} /> HAPPY BIRTHDAY, VIRAT!
+            <Sparkles size={14} /> 誕生日おめでとう • HAPPY BIRTHDAY VIRAT!
           </span>
-          <h2 className="village-title">Bear Village Birthday Hub</h2>
+          <h2 className="village-title">BEAR VILLAGE HUB!!</h2>
           <p className="village-sub">
-            From <strong>Your Big Bro</strong> — rescue all 5 worlds, dash for coins, dress up Baaren, and open your birthday vault!
+            From <strong>Your Big Bro</strong> — clear all 5 Anime Story Arcs, unleash Meteor Stomp in Coin Dash, and unlock your Legendary Vault!
           </p>
         </div>
 

@@ -29,13 +29,13 @@ export function GiftVaultTab({ rescuedCount, chestOpened, onOpenChest, onFirewor
     <div className="tab-view gift-view">
       <div className="chest-card">
         <div className="chest-progress-pill">
-          Quest Progress: {rescuedCount} / 5 Worlds Rescued
+          EPISODE FINALE • {rescuedCount} / 5 ARCS CLEARED
         </div>
-        <h2>🎁 Big Bro's Birthday Vault</h2>
+        <h2>🎁 Big Bro's Legendary Vault!!</h2>
         <p className="chest-subtitle">
           {rescuedCount === 5
-            ? "You rescued every world, Virat! Here is your grand birthday celebration!"
-            : "Open your birthday chest anytime—or rescue all 5 worlds for full hero bragging rights!"}
+            ? "SS-RANK HERO VIRAT! All 5 Anime Arcs cleared—claim your Birthday Finale!!"
+            : "Open Big Bro's Birthday Vault anytime—or clear all 5 Story Arcs for SS-Rank bragging rights!"}
         </p>
 
         {!chestOpened ? (

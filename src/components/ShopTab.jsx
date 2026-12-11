@@ -23,15 +23,15 @@ export function ShopTab({
           <BaarenCharacter hatId={equippedHat} skinId={equippedSkin} size={112} emote="idle" />
         </div>
         <div className="shop-preview-info">
-          <span className="section-tag">🎩 LIVE WARDROBE</span>
-          <h3>Virat's Baaren</h3>
+          <span className="section-tag">⚡ HERO COSTUME SHOP</span>
+          <h3>Virat's Hero Baaren</h3>
           <p>
             <strong>Hat:</strong> {currentHat.emoji} {currentHat.name}
           </p>
           <p>
-            <strong>Style:</strong> {currentSkin.emoji} {currentSkin.name}
+            <strong>Form:</strong> {currentSkin.emoji} {currentSkin.name}
           </p>
-          <div className="preview-coins">🪙 {coins} Coins available</div>
+          <div className="preview-coins">🪙 {coins} Coins</div>
         </div>
       </div>
 

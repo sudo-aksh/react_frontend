@@ -30,9 +30,9 @@ export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpe
   return (
     <div className="tab-view worlds-view">
       <div className="view-intro">
-        <span className="section-tag">🌍 ALL 5 ICONIC WORLDS</span>
-        <h2>Rescue Bears &amp; Unlock Wishes</h2>
-        <p>Tap each world's obstacle to break the Purple Honey seal and rescue Virat's bear friends!</p>
+        <span className="section-tag">⚔️ 5 ANIME STORY ARCS</span>
+        <h2>Break Seals &amp; Rescue Bears!!</h2>
+        <p>Tap each world's Purple-Honey seal to power up and unlock Virat's birthday wishes!</p>
       </div>
 
       {/* Horizontal Swipe Filter Chips */}
@@ -81,9 +81,10 @@ export function WorldsTab({ rescuedWorlds, worldHits, onHitWorld, onBurst, onOpe
                   {world.emoji}
                 </span>
                 <div className="world-title-col">
+                  <span className="arc-badge">{world.arcTag}</span>
                   <h3>{world.name}</h3>
                   <span className="world-status">
-                    {isRescued ? `✅ ${world.bearName} Rescued! (+${world.reward}🪙)` : `🔒 ${remaining} left`}
+                    {isRescued ? `✅ ${world.bearName} Saved! (+${world.reward}🪙)` : `🔒 ${remaining} left`}
                   </span>
                 </div>
               </div>

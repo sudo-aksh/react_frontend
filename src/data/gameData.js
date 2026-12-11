@@ -1,73 +1,94 @@
 export const HATS = [
-  { id: "party", name: "Party Hat", emoji: "🥳", price: 0, color: "#ff595e" },
-  { id: "crown", name: "Birthday Crown", emoji: "👑", price: 30, color: "#ffca3a" },
-  { id: "explorer", name: "Explorer Cap", emoji: "🧢", price: 40, color: "#3a86ff" },
-  { id: "wizard", name: "Wizard Hat", emoji: "🧙", price: 60, color: "#9d4edd" },
-  { id: "viking", name: "Viking Helm", emoji: "🛡️", price: 70, color: "#adb5bd" },
-  { id: "halo", name: "Shicka Halo", emoji: "😇", price: 90, color: "#ffd94a" }
+  { id: "party", name: "Festival Cone", emoji: "🥳", price: 0, color: "#ff477e" },
+  { id: "crown", name: "Shonen Crown", emoji: "👑", price: 30, color: "#ffd166" },
+  { id: "explorer", name: "Hero Cap", emoji: "🧢", price: 40, color: "#3b82f6" },
+  { id: "wizard", name: "Arcane Hat", emoji: "🧙", price: 60, color: "#9333ea" },
+  { id: "viking", name: "Mecha Helm", emoji: "🛡️", price: 70, color: "#cbd5e1" },
+  { id: "halo", name: "Spirit Halo", emoji: "😇", price: 90, color: "#fde047" }
 ];
 
 export const SKINS = [
   {
     id: "classic",
-    name: "Classic Baaren",
+    name: "Hero Baaren",
     emoji: "🐻",
     price: 0,
-    fur: "#8b5a2b",
-    furDark: "#4e2f12",
-    belly: "#e6b98a",
-    scarf: "#e63946",
-    scarfBorder: "#7d1520"
+    fur: "#a1622b",
+    furShade: "#754116",
+    furDark: "#1c1018",
+    belly: "#fde2b8",
+    scarf: "#ef233c",
+    scarfShade: "#b91c1c",
+    scarfBorder: "#1c1018",
+    eyeColor: "#f59e0b",
+    aura: "rgba(255, 214, 10, 0.28)"
   },
   {
     id: "honey",
-    name: "Golden Honey",
-    emoji: "🍯",
+    name: "Super Honey Aura",
+    emoji: "⚡",
     price: 40,
-    fur: "#e0911b",
-    furDark: "#7c4d00",
-    belly: "#ffe8a3",
-    scarf: "#ff595e",
-    scarfBorder: "#7d1520"
+    fur: "#f59e0b",
+    furShade: "#d97706",
+    furDark: "#1c1018",
+    belly: "#fef08a",
+    scarf: "#fb7185",
+    scarfShade: "#e11d48",
+    scarfBorder: "#1c1018",
+    eyeColor: "#22d3ee",
+    aura: "rgba(250, 204, 21, 0.55)"
   },
   {
     id: "frost",
-    name: "Snow Valley Bear",
-    emoji: "🐻‍❄️",
+    name: "Yuki Ice Spirit",
+    emoji: "❄️",
     price: 55,
-    fur: "#e8f4fc",
-    furDark: "#4b7b9e",
+    fur: "#e0f2fe",
+    furShade: "#bae6fd",
+    furDark: "#0f172a",
     belly: "#ffffff",
-    scarf: "#00b4d8",
-    scarfBorder: "#03045e"
+    scarf: "#06b6d4",
+    scarfShade: "#0e7490",
+    scarfBorder: "#0f172a",
+    eyeColor: "#38bdf8",
+    aura: "rgba(56, 189, 248, 0.4)"
   },
   {
     id: "royal",
-    name: "Royal Bear",
-    emoji: "🟣",
+    name: "Phantom Star",
+    emoji: "🔮",
     price: 75,
-    fur: "#6c464f",
-    furDark: "#2b1620",
+    fur: "#7e22ce",
+    furShade: "#581c87",
+    furDark: "#140824",
     belly: "#f3e8ff",
-    scarf: "#9d4edd",
-    scarfBorder: "#3c096c"
+    scarf: "#f43f5e",
+    scarfShade: "#be123c",
+    scarfBorder: "#140824",
+    eyeColor: "#fde047",
+    aura: "rgba(192, 132, 252, 0.5)"
   },
   {
     id: "ninja",
-    name: "Shadow Ninja",
+    name: "Shinobi Shadow",
     emoji: "🥷",
     price: 95,
-    fur: "#2f3542",
-    furDark: "#12151c",
-    belly: "#ced6e0",
-    scarf: "#ffca3a",
-    scarfBorder: "#7c4d00"
+    fur: "#334155",
+    furShade: "#1e293b",
+    furDark: "#090d16",
+    belly: "#e2e8f0",
+    scarf: "#facc15",
+    scarfShade: "#ca8a04",
+    scarfBorder: "#090d16",
+    eyeColor: "#fb7185",
+    aura: "rgba(244, 63, 94, 0.42)"
   }
 ];
 
 export const WORLDS = [
   {
     id: "turtletown",
+    arcTag: "ARC 01 • LAGOON",
     name: "Turtletown & Crystalline Lagoon",
     shortName: "Turtletown",
     emoji: "🐢",
@@ -75,16 +96,17 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🫧",
-    actionVerb: "Pop Lagoon Bubble",
+    actionVerb: "Burst Lagoon Seal!",
     lockedText: "3 Lagoon Bubbles sealing cage",
     description:
-      "Dive into the Crystalline Lagoon and pop all 3 purple-honey bubbles to unlock Barnaby Bear's golden cage!",
+      "Dive into the Crystalline Lagoon and burst all 3 Purple-Honey bubbles to break Barnaby Bear's seal!",
     bearName: "Barnaby Bear",
     bearEmoji: "🐻",
-    wish: "Happy Birthday, Virat! May this year bring awesome adventures, sunny days, and hidden treasures around every corner!"
+    wish: "Happy Birthday, Virat!! May your year be packed with epic anime-level wins, sunny adventures, and legendary treasures!"
   },
   {
     id: "snow",
+    arcTag: "ARC 02 • FROST PEAK",
     name: "Snow Valley",
     shortName: "Snow Valley",
     emoji: "❄️",
@@ -92,16 +114,17 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🧊",
-    actionVerb: "Smash Ice Block",
+    actionVerb: "Shatter Ice Crystal!",
     lockedText: "Frozen under 3 Ice Blocks",
     description:
-      "Race down icy peaks and smash the 3 enchanted ice blocks freezing Frosty Bear's cabin!",
+      "Dash up the frozen shrine and shatter the 3 enchanted ice crystals trapping Frosty Bear!",
     bearName: "Frosty Bear",
     bearEmoji: "🐻‍❄️",
-    wish: "Stay cool, stay fearless, and keep crushing every level in life, Virat! Have an epic birthday!"
+    wish: "Stay unstoppable, stay sharp, and keep unlocking new power levels every single day, Virat!!"
   },
   {
     id: "desert",
+    arcTag: "ARC 03 • GOLDEN DUNES",
     name: "Beemothep Desert",
     shortName: "Desert",
     emoji: "🏜️",
@@ -109,16 +132,17 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🪲",
-    actionVerb: "Activate Scarab Seal",
+    actionVerb: "Unlock Scarab Gate!",
     lockedText: "3 Ancient Scarab Seals",
     description:
-      "Explore the golden dunes and activate all 3 glowing pyramid scarabs to open the treasure vault!",
+      "Cross the sunlit desert ruins and activate all 3 ancient scarab seals to open the golden chamber!",
     bearName: "Pyramid Bear",
     bearEmoji: "🐪",
-    wish: "Wishing you golden memories, big laughs, and victory in everything you chase this year, Virat!"
+    wish: "Wishing you shining moments, unstoppable laughter, and main-character energy all year, Virat!"
   },
   {
     id: "giant",
+    arcTag: "ARC 04 • COLOSSUS",
     name: "Giant House",
     shortName: "Giant House",
     emoji: "🧸",
@@ -126,39 +150,40 @@ export const WORLDS = [
     reward: 60,
     tapsNeeded: 3,
     targetEmoji: "🪜",
-    actionVerb: "Climb Toy Block",
+    actionVerb: "Leap Mega Block!",
     lockedText: "3 Giant Toy Blocks high",
     description:
-      "Leap across colossal kitchen tables and climb 3 giant toy blocks to reach Toy Bear on the top shelf!",
+      "Parkour across colossal anime-scale furniture and leap 3 mega blocks to save Toy Bear!",
     bearName: "Toy Bear",
     bearEmoji: "🧱",
-    wish: "Dream GIANT, play bold, and never stop exploring—Happy Birthday, Champ!"
+    wish: "Dream HUGE, never quit on a boss fight, and have the coolest birthday ever, Champ!"
   },
   {
     id: "hive",
+    arcTag: "FINAL BOSS ARC",
     name: "The Hive — Boss Peak",
     shortName: "The Hive",
     emoji: "🟣",
     theme: "hive",
     reward: 100,
     tapsNeeded: 5,
-    targetEmoji: "👾",
-    actionVerb: "Stomp Purple Honey Boss!",
+    targetEmoji: "⚡",
+    actionVerb: "ULTIMATE STOMP!",
     lockedText: "Boss HP: 5 / 5",
     description:
-      "Final showdown! Stomp the giant Purple Honey Blob 5 times to purify the kingdom and rescue King Bear!",
+      "CLIMAX BATTLE!! Unleash 5 Ultimate Stomps on the giant Purple Honey Demon Blob to free King Bear!",
     bearName: "King Bear",
     bearEmoji: "👑",
-    wish: "ALL HAIL VIRAT! You conquered every world in Super Bear Birthday Adventure! Go claim Big Bro's Grand Gift!"
+    wish: "ALL HAIL HERO VIRAT!! Every Arc cleared! Head to the Gift Vault for Big Bro's Legendary Finale!"
   }
 ];
 
 export const BAAREN_CHEERS = [
-  "Happy Birthday, Virat! Tap me anytime for coin sparkles!",
-  "Your Big Bro built Bear Village just for your birthday!",
-  "Try Ground Pound (STOMP) in Coin Dash to smash Purple Honey!",
-  "Equip new hats in the Shop—I wear them in the mini-game too!",
-  "Shicka says there are 5 birthday candles waiting in the Gift tab!"
+  "Otanjobi Omedeto, Virat!! Let's power up today!!",
+  "Your Big Bro unlocked a whole Anime Birthday Arc just for you!",
+  "Unleash METEOR STOMP in Coin Dash to crush Purple Honey!",
+  "Grab Super Honey Aura or Shinobi Shadow in the Hero Shop!",
+  "5 glowing candles are waiting for your birthday wish in the Vault!"
 ];
 
 export const MINI_GAME_LEVELS = [

@@ -11,31 +11,32 @@ export function SplashGate({ onStart }) {
         <div className="floating-coin fc-2" />
       </div>
 
-      <div className="splash-card">
+      <div className="splash-card anime-panel">
+        <div className="anime-speedlines" aria-hidden="true" />
         <div className="quest-pill">
-          <Sparkles size={15} /> BIRTHDAY EDITION • FOR VIRAT
+          <Sparkles size={15} /> EPISODE 01 • 誕生日 ANIME SPECIAL
         </div>
         <h1 className="splash-title">
           SUPER BEAR<br />
-          <span className="highlight-name">BIRTHDAY QUEST!</span>
+          <span className="highlight-name">BIRTHDAY QUEST!!</span>
         </h1>
         <p className="splash-sub">
-          A special mobile adventure made by <strong>Your Big Bro</strong>!
+          Starring <strong>VIRAT</strong> • Directed by <strong>Your Big Bro</strong>
         </p>
 
         <div className="splash-stage">
           <div className="splash-shicka">
-            <ShickaSprite size={70} />
+            <ShickaSprite size={74} />
           </div>
           <div className="splash-baaren">
-            <BaarenCharacter hatId="party" skinId="classic" size={165} emote="idle" />
+            <BaarenCharacter hatId="party" skinId="classic" size={172} emote="idle" />
           </div>
         </div>
 
         <button type="button" className="btn-3d btn-gold btn-xl pulse-cta" onClick={onStart}>
-          <Play size={22} fill="currentColor" /> TAP TO START ADVENTURE!
+          <Play size={22} fill="currentColor" /> START EPISODE!!
         </button>
-        <p className="splash-note">🔊 Tap enables game sounds &amp; birthday music</p>
+        <p className="splash-note">🌸 Tap enables anime SFX &amp; birthday melody</p>
       </div>
     </div>
   );
