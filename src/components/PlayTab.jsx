@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 import { Ben10AlienGame } from "./Ben10AlienGame";
+import { Ben10TransformGame } from "./Ben10TransformGame";
 import { CoinDashGame } from "./CoinDashGame";
 import { MinecraftRunnerGame } from "./MinecraftRunnerGame";
 import { soundFx } from "../utils/soundFx";
+
+function defaultGameForTheme(theme) {
+  if (theme === "ben10") return "ben10_morph";
+  if (theme === "minecraft") return "minecraft";
+  return "bear";
+}
 
 export function PlayTab({
   theme,
@@ -16,22 +23,25 @@ export function PlayTab({
   onCelebrate,
   showToast
 }) {
-  const [selectedGame, setSelectedGame] = useState(theme);
+  const [selectedGame, setSelectedGame] = useState(() => defaultGameForTheme(theme));
 
   useEffect(() => {
-    setSelectedGame(theme);
+    setSelectedGame(defaultGameForTheme(theme));
   }, [theme]);
 
   return (
     <div className="tab-view play-view">
       <div className="view-intro compact">
-        <span className="section-tag">🎮 3 PLAYABLE GAMES</span>
+        <span className="section-tag">🎮 4 PLAYABLE GAMES</span>
         <h2>Virat's Birthday Arcade</h2>
-        <p>Switch between <strong>Super Bear Dash</strong>, <strong>Minecraft Runner</strong>, and <strong>Ben 10 Alien Blast</strong>!</p>
+        <p>
+          Try <strong>Ben 10 Alien Morph</strong>, <strong>Ben 10 Alien Blast</strong>,{" "}
+          <strong>Super Bear Dash</strong> &amp; <strong>Minecraft Runner</strong>!
+        </p>
       </div>
 
-      {/* 3-Game Selector */}
-      <div className="game-switcher game-switcher-3" role="tablist" aria-label="Choose mini-game">
+      {/* 4-Game Selector */}
+      <div className="game-switcher game-switcher-4" role="tablist" aria-label="Choose mini-game">
         <button
           type="button"
           className={`switch-btn ${selectedGame === "bear" ? "active" : ""}`}
@@ -54,17 +64,34 @@ export function PlayTab({
         </button>
         <button
           type="button"
-          className={`switch-btn ${selectedGame === "ben10" ? "active" : ""}`}
+          className={`switch-btn ${selectedGame === "ben10_morph" ? "active" : ""}`}
           onClick={() => {
             soundFx.omniDial();
+            setSelectedGame("ben10_morph");
+          }}
+        >
+          ⌚ Alien Morph
+        </button>
+        <button
+          type="button"
+          className={`switch-btn ${selectedGame === "ben10" ? "active" : ""}`}
+          onClick={() => {
+            soundFx.omniBlast();
             setSelectedGame("ben10");
           }}
         >
-          ⌚ Ben 10 Blast
+          💥 Alien Blast
         </button>
       </div>
 
-      {selectedGame === "ben10" ? (
+      {selectedGame === "ben10_morph" ? (
+        <Ben10TransformGame
+          equippedHat={ben10Hat}
+          onAwardCoins={onAwardCoins}
+          onCelebrate={onCelebrate}
+          showToast={showToast}
+        />
+      ) : selectedGame === "ben10" ? (
         <Ben10AlienGame
           equippedHat={ben10Hat}
           equippedSkin={ben10Skin}

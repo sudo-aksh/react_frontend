@@ -226,3 +226,55 @@ export function OmnitrixBuddySprite({ size = 82 }) {
     </svg>
   );
 }
+
+export function OmnitrixWatchLogo({ size = 44, className = "" }) {
+  return (
+    <svg
+      className={`omnitrix-watch-svg ${className}`.trim()}
+      viewBox="0 0 120 120"
+      width={size}
+      height={size}
+      aria-hidden="true"
+    >
+      {/* Top & Bottom Watch Straps */}
+      <rect x="38" y="4" width="44" height="26" rx="6" fill="#1e293b" stroke="#0f172a" strokeWidth="4" />
+      <rect x="46" y="8" width="8" height="16" rx="2" fill="#22c55e" />
+      <rect x="66" y="8" width="8" height="16" rx="2" fill="#22c55e" />
+
+      <rect x="38" y="90" width="44" height="26" rx="6" fill="#1e293b" stroke="#0f172a" strokeWidth="4" />
+      <rect x="46" y="96" width="8" height="16" rx="2" fill="#22c55e" />
+      <rect x="66" y="96" width="8" height="16" rx="2" fill="#22c55e" />
+
+      {/* Outer Metallic Watch Bezel */}
+      <circle cx="60" cy="60" r="42" fill="#cbd5e1" stroke="#0f172a" strokeWidth="4.5" />
+      <circle cx="60" cy="60" r="35" fill="#334155" stroke="#0f172a" strokeWidth="3" />
+
+      {/* 4 Green Latch Nodes */}
+      <circle cx="60" cy="21" r="4.5" fill="#39ff14" stroke="#0f172a" strokeWidth="2" />
+      <circle cx="60" cy="99" r="4.5" fill="#39ff14" stroke="#0f172a" strokeWidth="2" />
+      <circle cx="21" cy="60" r="4.5" fill="#39ff14" stroke="#0f172a" strokeWidth="2" />
+      <circle cx="99" cy="60" r="4.5" fill="#39ff14" stroke="#0f172a" strokeWidth="2" />
+
+      {/* Dark Dial Face */}
+      <circle cx="60" cy="60" r="28" fill="#090d16" stroke="#e2e8f0" strokeWidth="2.5" />
+
+      {/* Iconic Neon-Green Hourglass Core */}
+      <polygon
+        points="40,38 80,38 60,60"
+        fill="#39ff14"
+        stroke="#15803d"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points="40,82 80,82 60,60"
+        fill="#39ff14"
+        stroke="#15803d"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      {/* Subtle Core Highlight */}
+      <circle cx="60" cy="60" r="4" fill="#bbf7d0" opacity="0.85" />
+    </svg>
+  );
+}

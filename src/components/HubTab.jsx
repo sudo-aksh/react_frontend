@@ -111,7 +111,7 @@ export function HubTab({
           </h2>
           <p className="village-sub">
             From <strong>Your Big Bro</strong> — explore all 5{" "}
-            {isBen10 ? "missions" : isMc ? "biomes" : "worlds"}, play <strong>all 3 games</strong>, and unlock your Birthday Vault!
+            {isBen10 ? "missions" : isMc ? "biomes" : "worlds"}, play <strong>all 4 games</strong>, and unlock your Birthday Vault!
           </p>
         </div>
 
@@ -239,8 +239,8 @@ export function HubTab({
         <button type="button" className="quick-tile tile-blue" onClick={() => onNavigate("play")}>
           <Gamepad2 size={26} />
           <div>
-            <strong>3 Games</strong>
-            <span>Bear, MC &amp; Ben 10!</span>
+            <strong>4 Games</strong>
+            <span>Morph, Blast &amp; Dash!</span>
           </div>
         </button>
 

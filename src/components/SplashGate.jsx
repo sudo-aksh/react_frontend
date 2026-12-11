@@ -1,7 +1,7 @@
 import { Play, Sparkles } from "lucide-react";
 import { BaarenCharacter, ShickaSprite } from "./BaarenCharacter";
 import { MinecraftBuddySprite, MinecraftCharacter } from "./MinecraftCharacter";
-import { Ben10Character, OmnitrixBuddySprite } from "./Ben10Character";
+import { Ben10Character, OmnitrixBuddySprite, OmnitrixWatchLogo } from "./Ben10Character";
 import { VIRAT_AVATAR } from "../data/viratPhotos";
 import { soundFx } from "../utils/soundFx";
 
@@ -47,7 +47,12 @@ export function SplashGate({ theme, onSelectTheme, onStart }) {
         </p>
 
         <div className="splash-hero-avatar">
-          <img src={VIRAT_AVATAR} alt="Birthday Hero Virat" />
+          <div className="splash-avatar-ring">
+            <img src={VIRAT_AVATAR} alt="Birthday Hero Virat" />
+            <div className="splash-watch-crest" title="Ben 10 Omnitrix">
+              <OmnitrixWatchLogo size={38} />
+            </div>
+          </div>
           <span className="splash-hero-tag">PLAYER 1 • VIRAT</span>
         </div>
 
@@ -97,9 +102,11 @@ export function SplashGate({ theme, onSelectTheme, onStart }) {
               onSelectTheme("ben10");
             }}
           >
-            <span className="opt-emoji" aria-hidden="true">⌚</span>
+            <span className="opt-emoji opt-watch" aria-hidden="true">
+              <OmnitrixWatchLogo size={32} />
+            </span>
             <strong>Ben 10</strong>
-            <small>Alien Blast</small>
+            <small>Alien Morph</small>
           </button>
         </div>
 
@@ -132,7 +139,7 @@ export function SplashGate({ theme, onSelectTheme, onStart }) {
           <Play size={22} fill="currentColor" /> START{" "}
           {isBen10 ? "BEN 10" : isMc ? "MINECRAFT" : "SUPER BEAR"} MODE!
         </button>
-        <p className="splash-note">🎮 All 3 games are playable inside — switch themes anytime!</p>
+        <p className="splash-note">🎮 All 4 games are playable inside — switch themes anytime!</p>
       </div>
     </div>
   );

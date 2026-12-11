@@ -7,6 +7,7 @@ import { WorldsTab } from "./components/WorldsTab";
 import { PlayTab } from "./components/PlayTab";
 import { ShopTab } from "./components/ShopTab";
 import { GiftVaultTab } from "./components/GiftVaultTab";
+import { OmnitrixWatchLogo } from "./components/Ben10Character";
 import { VIRAT_AVATAR } from "./data/viratPhotos";
 import { soundFx } from "./utils/soundFx";
 
@@ -246,7 +247,7 @@ export default function App() {
                   title="Ben 10 Mode"
                   aria-label="Ben 10 Mode"
                 >
-                  ⌚
+                  <OmnitrixWatchLogo size={18} />
                 </button>
               </div>
             </div>
